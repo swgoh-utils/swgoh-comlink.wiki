@@ -1,7 +1,3 @@
-**Table of Contents**
-
-[[_TOC_]]
-
 #### Q: Can this get unequipped gear and mods?
 **A:** No. This api can only access publicly displayed information within the game so any information that is behind a login can not be obtained using it. Information that requires a login includes:
 - unequipped gear
@@ -23,11 +19,11 @@
 #### Q: Can I get access to the source?
 **A:** No
 
-#### Q: Will this ever support things that require logging in?
+#### Q: Will this ever support things that require logging in as a specific user?
 **A:** No
 
-#### Q: Why isn't there a guild API?
-**A:** The guild API currently requires logging in/authenticating as a player, and this tool does not include this, even as an anonymous guest user.  We've asked if CG will allow calling the API without logging in, but don't get your hopes up.
+#### Q: What if I need to run multiple copies of comlink on a cloud host provider that has the same IP?
+**A:** The guild and guild search APIs currently use your app name that you specify, public IP, and the port that you're running the service on in order to generate a stable set of identities to use for logging in/authenticating as an anonymous guest player.  The goal is to re-use these identities across restarts, so as long as your app name, IP, and port are not changing, you'll be reusing those accounts.  However if you have multiple copies of comlink running with the same values, you'll get collisions with the accounts logging each other out.  There's no advantage to running multiple comlinks on a personal server/host, but there may be unavoidable scenarios where cloud hosts have the same apparent public IP.  In this case you may need to vary your PORT or app name to avoid the comlink instances interfering with each other.
 
 #### Q: Why does it force me to upgrade my client?
 **A:** The client contains a failsafe to force you to update in case 2 major game releases have happened since the version of the client that you're using was published based off of.  This is to help ensure that if there are any necessary updates, you will pick them up at least every few months.  There's also the possibility that CG will ask for changes to the behavior of the client, which wouldn't be possible if they continued to function indefinitely.

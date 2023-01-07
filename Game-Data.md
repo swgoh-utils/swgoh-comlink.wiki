@@ -1,6 +1,6 @@
 ## Table of Contents
-1. [Getting the game data](Game-Data#getting-the-game-data)
-2. [Main data objects](Game-Data#main-data-objects)
+1. [Getting the game data](#getting-the-game-data)
+2. [Main data objects](#main-data-objects)
 
 ## Getting the game data
 To retrieve game data from the api you will need to use the `/data` endpoint. If you do not have the latest game data version id you will need to first send a request to `/metadata` and grab the value from  _"latestGamedataVersion"_ and use it for the _"version"_ parameter. The request body will look like this:
@@ -29,29 +29,29 @@ Used to indicate if you want all of the data at once or to request it in pieces.
 <summary><b><code>requestSegment: 1</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[battleEnvironments](/Game-Data#battleenvironments)</li>
-<li>[battleTargetingRule](/Game-Data#battletargetingrule)</li>
-<li>[category](/Game-Data#category)</li>
-<li>[effect](/Game-Data#effect)</li>
-<li>[effectIconPriority](/Game-Data#effecticonpriority)</li>
-<li>[environmentCollection](/Game-Data#environmentcollection)</li>
-<li>[equipment](/Game-Data#equipment)</li>
-<li>[eventSampling](/Game-Data#eventsampling)</li>
-<li>[guildBanner](/Game-Data#guildbanner)</li>
-<li>[helpEntry](/Game-Data#helpentry)</li>
-<li>[material](/Game-Data#material)</li>
-<li>[persistentVfx](/Game-Data#persistentvfx)</li>
-<li>[playerPortrait](/Game-Data#playerportrait)</li>
-<li>[playerTitle](/Game-Data#playertitle)</li>
-<li>[powerUpBundle](/Game-Data#powerupbundle)</li>
-<li>[requirement](/Game-Data#requirement)</li>
-<li>[skill](/Game-Data#skill)</li>
-<li>[socialStatus](/Game-Data#socialstatus)</li>
-<li>[table](/Game-Data#table)</li>
-<li>[targetingSet](/Game-Data#targetingset)</li>
-<li>[timeZoneChangeConfig](/Game-Data#timezonechangeconfig)</li>
-<li>[unlockAnnouncementDefinition](/Game-Data#unlockannouncementdefinition)</li>
-<li>[xpTable](/Game-Data#xptable)</li>
+<li>[battleEnvironments](Game-Data#battleenvironments)</li>
+<li>[battleTargetingRule](Game-Data#battletargetingrule)</li>
+<li>[category](Game-Data#category)</li>
+<li>[effect](Game-Data#effect)</li>
+<li>[effectIconPriority](Game-Data#effecticonpriority)</li>
+<li>[environmentCollection](Game-Data#environmentcollection)</li>
+<li>[equipment](Game-Data#equipment)</li>
+<li>[eventSampling](Game-Data#eventsampling)</li>
+<li>[guildBanner](Game-Data#guildbanner)</li>
+<li>[helpEntry](Game-Data#helpentry)</li>
+<li>[material](Game-Data#material)</li>
+<li>[persistentVfx](Game-Data#persistentvfx)</li>
+<li>[playerPortrait](Game-Data#playerportrait)</li>
+<li>[playerTitle](Game-Data#playertitle)</li>
+<li>[powerUpBundle](Game-Data#powerupbundle)</li>
+<li>[requirement](Game-Data#requirement)</li>
+<li>[skill](Game-Data#skill)</li>
+<li>[socialStatus](Game-Data#socialstatus)</li>
+<li>[table](Game-Data#table)</li>
+<li>[targetingSet](Game-Data#targetingset)</li>
+<li>[timeZoneChangeConfig](Game-Data#timezonechangeconfig)</li>
+<li>[unlockAnnouncementDefinition](Game-Data#unlockannouncementdefinition)</li>
+<li>[xpTable](Game-Data#xptable)</li>
 </ul>
 </details>
 
@@ -59,38 +59,38 @@ This request will return data for the following objects:</summary>
 <summary><b><code>requestSegment: 2</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[ability](/Game-Data#ability)</li>
-<li>[challenge](/Game-Data#challenge)</li>
-<li>[challengeStyle](/Game-Data#challengestyle)</li>
-<li>[cooldown](/Game-Data#cooldown)</li>
-<li>[dailyActionCap](/Game-Data#dailyactioncap)</li>
-<li>[energyReward](/Game-Data#energyreward)</li>
-<li>[galacticBundle](/Game-Data#galacticbundle)</li>
-<li>[guildExchangeItem](/Game-Data#guildexchangeitem)</li>
-<li>[guildRaid](/Game-Data#guildraid)</li>
-<li>[linkedStoreItem](/Game-Data#linkedstoreitem)</li>
-<li>[modRecommendation](/Game-Data#modrecommendation)</li>
-<li>[mysteryBox](/Game-Data#mysterybox)</li>
-<li>[mysteryStatMod](/Game-Data#mysterystatmod)</li>
-<li>[raidConfig](/Game-Data#raidconfig)</li>
-<li>[recipe](/Game-Data#recipe)</li>
-<li>[savedSquadConfig](/Game-Data#savedsquadconfig)</li>
-<li>[scavengerConversionSet](/Game-Data#scavengerconversionset)</li>
-<li>[seasonDefinition](/Game-Data#seasondefinition)</li>
-<li>[seasonDivisionDefinition](/Game-Data#seasondivisiondefinition)</li>
-<li>[seasonRewardTable](/Game-Data#seasonrewardtable)</li>
-<li>[seasonLeagueDefinition](/Game-Data#seasonleaguedefinition)</li>
-<li>[starterGuild](/Game-Data#starterguild)</li>
-<li>[statMod](/Game-Data#statmod)</li>
-<li>[statModSet](/Game-Data#statmodset)</li>
-<li>[statProgression](/Game-Data#statprogression)</li>
-<li>[territoryBattleDefinition](/Game-Data#territorybattledefinition)</li>
-<li>[territoryTournamentDefinition](/Game-Data#territorytournamentdefinition)</li>
-<li>[territoryTournamentDivisionDefinition](/Game-Data#territorytournamentdivisiondefinition)</li>
-<li>[territoryTournamentLeagueDefinition](/Game-Data#territorytournamentleaguedefinition)</li>
-<li>[territoryWarDefinition](/Game-Data#territorywardefinition)</li>
-<li>[unitGuideDefintion](/Game-Data#unitguidedefinition)</li>
-<li>[warDefinition](/Game-Data#wardefinition)</li>
+<li>[ability](Game-Data#ability)</li>
+<li>[challenge](Game-Data#challenge)</li>
+<li>[challengeStyle](Game-Data#challengestyle)</li>
+<li>[cooldown](Game-Data#cooldown)</li>
+<li>[dailyActionCap](Game-Data#dailyactioncap)</li>
+<li>[energyReward](Game-Data#energyreward)</li>
+<li>[galacticBundle](Game-Data#galacticbundle)</li>
+<li>[guildExchangeItem](Game-Data#guildexchangeitem)</li>
+<li>[guildRaid](Game-Data#guildraid)</li>
+<li>[linkedStoreItem](Game-Data#linkedstoreitem)</li>
+<li>[modRecommendation](Game-Data#modrecommendation)</li>
+<li>[mysteryBox](Game-Data#mysterybox)</li>
+<li>[mysteryStatMod](Game-Data#mysterystatmod)</li>
+<li>[raidConfig](Game-Data#raidconfig)</li>
+<li>[recipe](Game-Data#recipe)</li>
+<li>[savedSquadConfig](Game-Data#savedsquadconfig)</li>
+<li>[scavengerConversionSet](Game-Data#scavengerconversionset)</li>
+<li>[seasonDefinition](Game-Data#seasondefinition)</li>
+<li>[seasonDivisionDefinition](Game-Data#seasondivisiondefinition)</li>
+<li>[seasonRewardTable](Game-Data#seasonrewardtable)</li>
+<li>[seasonLeagueDefinition](Game-Data#seasonleaguedefinition)</li>
+<li>[starterGuild](Game-Data#starterguild)</li>
+<li>[statMod](Game-Data#statmod)</li>
+<li>[statModSet](Game-Data#statmodset)</li>
+<li>[statProgression](Game-Data#statprogression)</li>
+<li>[territoryBattleDefinition](Game-Data#territorybattledefinition)</li>
+<li>[territoryTournamentDefinition](Game-Data#territorytournamentdefinition)</li>
+<li>[territoryTournamentDivisionDefinition](Game-Data#territorytournamentdivisiondefinition)</li>
+<li>[territoryTournamentLeagueDefinition](Game-Data#territorytournamentleaguedefinition)</li>
+<li>[territoryWarDefinition](Game-Data#territorywardefinition)</li>
+<li>[unitGuideDefintion](Game-Data#unitguidedefinition)</li>
+<li>[warDefinition](Game-Data#wardefinition)</li>
 </ul>
 </details>
 
@@ -98,8 +98,8 @@ This request will return data for the following objects:</summary>
 <summary><b><code>requestSegment: 3</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[relicTierDefinition](/Game-Data#relictierdefinition)</li>
-<li>[units](/Game-Data#units)</li>
+<li>[relicTierDefinition](Game-Data#relictierdefinition)</li>
+<li>[units](Game-Data#units)</li>
 </ul>
 </details>
 
@@ -107,23 +107,23 @@ This request will return data for the following objects:</summary>
 <summary><b><code>requestSegment: 4</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[artifactDefinition](/Game-Data#artifactdefinition)</li>
-<li>[artifactTierDefinition](/Game-Data#artifacttierdefinition)</li>
-<li>[calendarCategoryDefinition](/Game-Data#calendarcategorydefinition)</li>
-<li>[campaign](/Game-Data#campaign)</li>
-<li>[conquestDefinition](/Game-Data#conquestdefinition)</li>
-<li>[conquestMission](/Game-Data#conquestmission)</li>
-<li>[consumableDefinition](/Game-Data#consumabledefinition)</li>
-<li>[consumableType](/Game-Data#consumabletype)</li>
-<li>[consumableTierDefinition](/Game-Data#consumabletierdefinition)</li>
-<li>[dailyLoginRewardDefinition](/Game-Data#dailyloginrewarddefinition)</li>
-<li>[datacronSet](/Game-Data#datacronset)</li>
-<li>[datacronTemplate](/Game-Data#datacrontemplate)</li>
-<li>[datacronAffixTemplateSet](/Game-Data#datacronaffixtemplateset)</li>
-<li>[datacronHelpEntry](/Game-Data#datacronhelpentry)</li>
-<li>[recommendedSquad](/Game-Data#recommendedsquad)</li>
-<li>[territoryTournamentDailyRewardTable](/Game-Data#territorytournamentdailyrewardtable)</li>
-<li>[unitGuideLayout](/Game-Data#unitguidelayout)</li>
+<li>[artifactDefinition](Game-Data#artifactdefinition)</li>
+<li>[artifactTierDefinition](Game-Data#artifacttierdefinition)</li>
+<li>[calendarCategoryDefinition](Game-Data#calendarcategorydefinition)</li>
+<li>[campaign](Game-Data#campaign)</li>
+<li>[conquestDefinition](Game-Data#conquestdefinition)</li>
+<li>[conquestMission](Game-Data#conquestmission)</li>
+<li>[consumableDefinition](Game-Data#consumabledefinition)</li>
+<li>[consumableType](Game-Data#consumabletype)</li>
+<li>[consumableTierDefinition](Game-Data#consumabletierdefinition)</li>
+<li>[dailyLoginRewardDefinition](Game-Data#dailyloginrewarddefinition)</li>
+<li>[datacronSet](Game-Data#datacronset)</li>
+<li>[datacronTemplate](Game-Data#datacrontemplate)</li>
+<li>[datacronAffixTemplateSet](Game-Data#datacronaffixtemplateset)</li>
+<li>[datacronHelpEntry](Game-Data#datacronhelpentry)</li>
+<li>[recommendedSquad](Game-Data#recommendedsquad)</li>
+<li>[territoryTournamentDailyRewardTable](Game-Data#territorytournamentdailyrewardtable)</li>
+<li>[unitGuideLayout](Game-Data#unitguidelayout)</li>
 </ul>
 </details>
 
@@ -132,7 +132,7 @@ This request will return data for the following objects:</summary>
 ## Main data objects
 The game's data is separated into several main collections. Most of the collections point to the other main collections to get additional information. This section will go over a brief description of what each collection contains and what it is used for. It will also include the main key used to identify the objects within that specific collection and the id used by the other main collections to reference them.
 
-_IMPORTANT:_ All values in the _**nameKey**_ and _**descKey**_ keys require using the data from the /localization endpoint to convert the value to the in-game displayed value. 
+_IMPORTANT:_ All values in the _**nameKey**_ and _**descKey**_ keys require using the data from the /localization endpoint to convert the value to the in-game displayed value.
 
 **LEGEND:**
 >**Identifier:** is the key that contains the value used to point at that specific element/object within the main collection.\
@@ -198,7 +198,7 @@ Contains the information and mechanics for all Data Disks.\
 Used for showing Data Disk information and granted mechanics.
 >**Identifier:** _id_\
 >**Reference ID:** none\
->**Referenced in:** none 
+>**Referenced in:** none
 
 ### artifactTierDefinition
 Contains the rarity information for Data Disks.\
@@ -212,7 +212,7 @@ Contains lists of environment prefabs and the sound file names that goes with th
 Used for finding assets for `campaign`.
 >**Identifier:** _prefab_\
 >**Reference ID:** _prefab_\
->**Referenced in:** `campaign` => _environment_ 
+>**Referenced in:** `campaign` => _environment_
 
 ### battleTargetingRule
 Contains targeting rules and definitions for abilities.\
@@ -255,7 +255,7 @@ Used for defining many aspects about the content in the game including enemies, 
 >**Other references:**\
 >&nbsp;&nbsp;Also included in string for _"actionLinkDef.link"_ within `challenege`\
 >&nbsp;&nbsp;Also included in _"id"_ for _"requirementItem"_ within `requirement`
- 
+
 ### category
 Contains lists of categories including alignment, professions, and factions.\
 Used for converting the category id to the actual names used in-game and to show if the category is visible in-game.
@@ -321,7 +321,7 @@ Used for getting type and assets for consumables.
 
 ### cooldown
 Contains a list of objects related to refresh cooldown costs and details for different things in the game.\
-Used for getting cooldown refresh cost amounts. 
+Used for getting cooldown refresh cost amounts.
 >**Identifier:** _typeId_\
 >**Reference ID:** none\
 >**Referenced in:** none
@@ -422,11 +422,11 @@ Used for defining details, stats, and locations of gear.
 >&nbsp;&nbsp;`recipe` => _ingredients_\
 >&nbsp;&nbsp;`scavengerConversionSet` => _consumable_\
 >**Reference ID:** _equipmentId_\
->**Referenced in:** [/player endpoint](/Player-Data)
+>**Referenced in:** [/player endpoint](Player-Data)
 
 ### eventSampling
 Contains a small list of data.\
-Is not used in relation to any of the other available data. 
+Is not used in relation to any of the other available data.
 >**Identifier:** _eventId_\
 >**Reference ID:** none\
 >**Referenced in:** none
@@ -565,7 +565,7 @@ Used for defining roster refreshes.
 
 ### recipe
 Contains a list of all recipes.\
-Used for defining the ingredients and result of gear, character unlocking/upgrading, skill upgrading, relics, and mod slicing. 
+Used for defining the ingredients and result of gear, character unlocking/upgrading, skill upgrading, relics, and mod slicing.
 >**Identifier:** _id_\
 >**Reference ID:** _recipeId_\
 >**Referenced in:**\
@@ -634,7 +634,7 @@ Used for defining general information for Grand Arena including minimum banners 
 >**Identifier:** _id_\
 >**Reference ID:** _id_\
 >**Referenced in:** `territoryTournamentDefinition`
- 
+
 
 ### seasonDivisionDefinition
 **OUTDATED:** Contains the information for Divisions based on the old version of Grand Arena Championships that went by Galactic Power.
@@ -666,7 +666,7 @@ Used for leveling information for each tier information including recipe, requir
 >**Reference ID:** _id_\
 >**Referenced in:**\
 >&nbsp;&nbsp;`campaign` => _forcedPlayerSquad_ => _skill_\
->&nbsp;&nbsp;[/player endpoint => skill](/Player-Data)
+>&nbsp;&nbsp;[/player endpoint => skill](Player-Data)
 
 ### socialStatus
 Contains information for in-game chat.\
@@ -687,7 +687,7 @@ Contains information on mods.\
 Used for getting information on mods such as locations and tier up recipes. _Note: This object lists all mods by set, rarity, and slot. It does not have tier information like mods do in rewards which is why the id is 3 long instead of 5.
 >**Identifier:** _id_\
 >**Reference ID:** _definitionId_\
->**Referenced in:** [/player endpoint](/Player-Data) => _rosterUnit_ => _equippedStatMod_
+>**Referenced in:** [/player endpoint](Player-Data) => _rosterUnit_ => _equippedStatMod_
 
 ### statModSet
 Contains details on mod sets.\
@@ -744,7 +744,7 @@ Used to define functionality for each round including assets, durations, limits,
 >**Reference ID:** _id_\
 >**Referenced in:** `seasonDefinition`\
 >**Reference ID:** _seasonId_\
->**Referenced in:** [/player endpoint](/Player-Data) => _seasonStatus_
+>**Referenced in:** [/player endpoint](Player-Data) => _seasonStatus_
 
 ### territoryTournamentDivisionDefinition
 Contains a list of divisions for Grand Arena.\
@@ -752,7 +752,7 @@ Used for converting the division id into the in-game displayed division.
 >**Identifier:** _id_\
 >**Reference ID:** _divisionId_\
 >**Referenced in:** `seasonDefinition` => _divisionSkillBoundary_\
->**Referenced in:** [/player endpoint](/Player-Data) => _playerRankStatus_\
+>**Referenced in:** [/player endpoint](Player-Data) => _playerRankStatus_\
 >**Reference ID:** _division_\
 >**Referenced in:**\
 >&nbsp;&nbsp;`seasonRewardTable` => _key_\
@@ -765,7 +765,7 @@ Used for getting assets and converting the league id into the rank or the rank i
 >**Reference ID:** _leagueId_\
 >**Referenced in:**\
 >&nbsp;&nbsp;`seasonDefinition` => _divisionSkillBoundary_\
->&nbsp;&nbsp;[/player endpoint](/Player-Data) => _playerRankStatus_
+>&nbsp;&nbsp;[/player endpoint](Player-Data) => _playerRankStatus_
 >
 >**Identifier:** _rank_\
 >**Reference ID:** _league_\
@@ -798,7 +798,7 @@ Used for getting assets and information about the Journey Guide events.
 
 ### unitGuideLayout
 Contains information on the Journey Guide.\
-Used for defining the layout structure of the Journey Guide. 
+Used for defining the layout structure of the Journey Guide.
 >**Identifier:** _id_\
 >**Reference ID:** none\
 >**Referenced in:** none
@@ -829,7 +829,7 @@ Used for defining everything about units including stats, skills, crew, recommen
 >**Reference ID:** _unitDefReference_\
 >**Referenced in:** `material`\
 >**Reference ID:** _definitionId_\
->**Referenced in:** [/player endpoint](/Player-Data)
+>**Referenced in:** [/player endpoint](Player-Data)
 
 ### unlockAnnouncementDefinition
 Contains a list of features in the game.\

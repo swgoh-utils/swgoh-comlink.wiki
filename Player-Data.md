@@ -1,8 +1,8 @@
 ## Table of Contents
 
-1. [Getting player data](/Player-Data#getting-player-data)
-2. [Returned player data](/Player-Data#returned-player-data)
-3. [Expanding player data](/Player-Data#expanding-player-data)\
+1. [Getting player data](Player-Data#getting-player-data)
+2. [Returned player data](Player-Data#returned-player-data)
+3. [Expanding player data](Player-Data#expanding-player-data)\
     3.a. [Roster details](Player-Data#roster-details)\
     3.b. [Grand Arena details](Player-Data#grand-arena-details)\
     3.c. [Datacron details](Player-Data#datacron-details)
@@ -25,29 +25,29 @@ To retrieve player data from the api you will need to use the `/player` endpoint
 The returned data will look similar to this:
 
 <pre>
-{ 
-  "rosterUnit": [], 
-  "playerRating": [], 
-  "profileStat": [], 
-  "pvpProfile": [],  
-  "unlockedPlayerTitle": [], 
-  "unlockedPlayerPortrait": [], 
-  "seasonStatus": [], 
-  "datacron": [], 
-  "selectedPlayerTitle": {}, 
-  "selectedPlayerPortrait": {}, 
-  "name": "Kidori", 
-  "level": 85, 
-  "allyCode": "596966614", 
-  "PlayerId": "xW1z7pRBS4q-aTs1uQjGys", 
-  "guildId": "PdxGl_0-Tjec_h_qE5o9jA", 
-  "guildName": "Galactic Kn??ghts", 
-  "guildLogoBackground": "", 
-  "guildBannerColor": "bright_blue_dark_blue", 
-  "guildBannerLogo": "guild_icon_jedi", 
-  "guildTypeId": "NORMAL", 
-  "localTimeZoneOffsetMinutes": -240, 
-  "lastActivityTime": "1651947547000", 
+{
+  "rosterUnit": [],
+  "playerRating": [],
+  "profileStat": [],
+  "pvpProfile": [],
+  "unlockedPlayerTitle": [],
+  "unlockedPlayerPortrait": [],
+  "seasonStatus": [],
+  "datacron": [],
+  "selectedPlayerTitle": {},
+  "selectedPlayerPortrait": {},
+  "name": "Kidori",
+  "level": 85,
+  "allyCode": "596966614",
+  "PlayerId": "xW1z7pRBS4q-aTs1uQjGys",
+  "guildId": "PdxGl_0-Tjec_h_qE5o9jA",
+  "guildName": "Galactic Kn??ghts",
+  "guildLogoBackground": "",
+  "guildBannerColor": "bright_blue_dark_blue",
+  "guildBannerLogo": "guild_icon_jedi",
+  "guildTypeId": "NORMAL",
+  "localTimeZoneOffsetMinutes": -240,
+  "lastActivityTime": "1651947547000",
   "lifetimeSeasonScore": "246798"
 }
 </pre>
@@ -77,7 +77,7 @@ The returned data will look similar to this:
 
 ## Expanding player data
 
-The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](/Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint.
+The returned player data has several ways it can be expanded to include more details by combining it with game data from the [/data endpoint](Game-Data). Below will go over several ways to increase the depth of information provided by the /player endpoint.
 
 _IMPORTANT:_ All values in the **_nameKey_** and **_descKey_** keys require using the data from the /localization endpoint to convert the value to the in-game displayed value.
 
@@ -179,7 +179,7 @@ Within `seasonStatus` are the following fields:
 The only field that could use modifying is the `division` and will use the `territoryTournamentDivisionDefinition` collection. Match the **_division_** value from the player profile to the **_id_** within `territoryTournamentDivisionDefinition` and return the **_nameKey_**. Alternatively you can manually create an object or named array in the following way.\
 **divisions** = { 5: 5, 10: 4, 15: 3, 20: 2, 25: 1 };
 
-If you would like to further the seasonId can be used with the [territoryTournamentDefinition](/Game-Data#territorytournamentdefinition) and [seasonDefinition](/Game-Data#seasondefinition) collections to further modify or add details if desired.
+If you would like to further the seasonId can be used with the [territoryTournamentDefinition](Game-Data#territorytournamentdefinition) and [seasonDefinition](Game-Data#seasondefinition) collections to further modify or add details if desired.
 
 ### Datacron details
 
@@ -546,7 +546,7 @@ If the tier does not have a _**targetRule**_ then it is a stat and you will need
     "descKey":"UnitStatDescription_AbilityCriticalNegateRating",
     "isDecimal":false,
     "name":"Special Critical Avoidance",
-    "detailedName":"Special Critical Negate Rating" 
+    "detailedName":"Special Critical Negate Rating"
   },
   "41":{
     "statId":41,
