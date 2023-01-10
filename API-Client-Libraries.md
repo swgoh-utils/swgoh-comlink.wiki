@@ -1,3 +1,3 @@
 Below is a list of API Client Libraries that have been developed for Comlink. Use the links to visit their repositories for more information. If a language binding doesn't exist for your language of choice, you may be able to automatically generate an interface stub with the [Github OpenAPI Tools](https://github.com/OpenAPITools/openapi-generator).
 - [Javascript](https://www.npmjs.com/package/@swgoh-utils/comlink)
-- [Python](https://gitlab.com/swgoh-tools/comlink-python)
+- [Python](https://github.com/swgoh-utils/comlink-python)
