@@ -31,27 +31,27 @@ This request will return data for the following objects:</summary>
 <ul>
 <li><a href="#battleenvironments">battleEnvironments</a></li>
 <li><a href="#battleTargetingRule">battleTargetingRule</a></li>
-<li>[category](Game-Data#category)</li>
-<li>[effect](Game-Data#effect)</li>
-<li>[effectIconPriority](Game-Data#effecticonpriority)</li>
-<li>[environmentCollection](Game-Data#environmentcollection)</li>
-<li>[equipment](Game-Data#equipment)</li>
-<li>[eventSampling](Game-Data#eventsampling)</li>
-<li>[guildBanner](Game-Data#guildbanner)</li>
-<li>[helpEntry](Game-Data#helpentry)</li>
-<li>[material](Game-Data#material)</li>
-<li>[persistentVfx](Game-Data#persistentvfx)</li>
-<li>[playerPortrait](Game-Data#playerportrait)</li>
-<li>[playerTitle](Game-Data#playertitle)</li>
-<li>[powerUpBundle](Game-Data#powerupbundle)</li>
-<li>[requirement](Game-Data#requirement)</li>
-<li>[skill](Game-Data#skill)</li>
-<li>[socialStatus](Game-Data#socialstatus)</li>
-<li>[table](Game-Data#table)</li>
-<li>[targetingSet](Game-Data#targetingset)</li>
-<li>[timeZoneChangeConfig](Game-Data#timezonechangeconfig)</li>
-<li>[unlockAnnouncementDefinition](Game-Data#unlockannouncementdefinition)</li>
-<li>[xpTable](Game-Data#xptable)</li>
+<li><a href="#category">category</a></li>
+<li><a href="#effect">effect</a></li>
+<li><a href="#effectIconPriority">effectIconPriority</a></li>
+<li><a href="#environmentCollection">environmentCollection</a></li>
+<li><a href="#equipment">equipment</a></li>
+<li><a href="#eventSampling">eventSampling</a></li>
+<li><a href="#guildBanner">guildBanner</a></li>
+<li><a href="#helpEntry">helpEntry</a></li>
+<li><a href="#material">material</a></li>
+<li><a href="#persistentVfx">persistentVfx</a></li>
+<li><a href="#playerPortrait">playerPortrait</a></li>
+<li><a href="#playerTitle">playerTitle</a></li>
+<li><a href="#powerUpBundle">powerUpBundle</a></li>
+<li><a href="#requirement">requirement</a></li>
+<li><a href="#skill">skill</a></li>
+<li><a href="#socialStatus">socialStatus</a></li>
+<li><a href="#table">table</a></li>
+<li><a href="#targetingSet">targetingSet</a></li>
+<li><a href="#timeZoneChangeConfig">timeZoneChangeConfig</a></li>
+<li><a href="#unlockAnnouncementDefinition">unlockAnnouncementDefinition</a></li>
+<li><a href="#xpTable">xpTable</a></li>
 </ul>
 </details>
 
@@ -59,38 +59,38 @@ This request will return data for the following objects:</summary>
 <summary><b><code>requestSegment: 2</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[ability](Game-Data#ability)</li>
-<li>[challenge](Game-Data#challenge)</li>
-<li>[challengeStyle](Game-Data#challengestyle)</li>
-<li>[cooldown](Game-Data#cooldown)</li>
-<li>[dailyActionCap](Game-Data#dailyactioncap)</li>
-<li>[energyReward](Game-Data#energyreward)</li>
-<li>[galacticBundle](Game-Data#galacticbundle)</li>
-<li>[guildExchangeItem](Game-Data#guildexchangeitem)</li>
-<li>[guildRaid](Game-Data#guildraid)</li>
-<li>[linkedStoreItem](Game-Data#linkedstoreitem)</li>
-<li>[modRecommendation](Game-Data#modrecommendation)</li>
-<li>[mysteryBox](Game-Data#mysterybox)</li>
-<li>[mysteryStatMod](Game-Data#mysterystatmod)</li>
-<li>[raidConfig](Game-Data#raidconfig)</li>
-<li>[recipe](Game-Data#recipe)</li>
-<li>[savedSquadConfig](Game-Data#savedsquadconfig)</li>
-<li>[scavengerConversionSet](Game-Data#scavengerconversionset)</li>
-<li>[seasonDefinition](Game-Data#seasondefinition)</li>
-<li>[seasonDivisionDefinition](Game-Data#seasondivisiondefinition)</li>
-<li>[seasonRewardTable](Game-Data#seasonrewardtable)</li>
-<li>[seasonLeagueDefinition](Game-Data#seasonleaguedefinition)</li>
-<li>[starterGuild](Game-Data#starterguild)</li>
-<li>[statMod](Game-Data#statmod)</li>
-<li>[statModSet](Game-Data#statmodset)</li>
-<li>[statProgression](Game-Data#statprogression)</li>
-<li>[territoryBattleDefinition](Game-Data#territorybattledefinition)</li>
-<li>[territoryTournamentDefinition](Game-Data#territorytournamentdefinition)</li>
-<li>[territoryTournamentDivisionDefinition](Game-Data#territorytournamentdivisiondefinition)</li>
-<li>[territoryTournamentLeagueDefinition](Game-Data#territorytournamentleaguedefinition)</li>
-<li>[territoryWarDefinition](Game-Data#territorywardefinition)</li>
-<li>[unitGuideDefintion](Game-Data#unitguidedefinition)</li>
-<li>[warDefinition](Game-Data#wardefinition)</li>
+<li><a href="#ability">ability</a></li>
+<li><a href="#challenge">challenge</a></li>
+<li><a href="#challengeStyle">challengeStyle</a></li>
+<li><a href="#cooldown">cooldown</a></li>
+<li><a href="#dailyActionCap">dailyActionCap</a></li>
+<li><a href="#energyReward">energyReward</a></li>
+<li><a href="#galacticBundle">galacticBundle</a></li>
+<li><a href="#guildExchangeItem">guildExchangeItem</a></li>
+<li><a href="#guildRaid">guildRaid</a></li>
+<li><a href="#linkedStoreItem">linkedStoreItem</a></li>
+<li><a href="#modRecommendation">modRecommendation</a></li>
+<li><a href="#mysteryBox">mysteryBox</a></li>
+<li><a href="#mysteryStatMod">mysteryStatMod</a></li>
+<li><a href="#raidConfig">raidConfig</a></li>
+<li><a href="#recipe">recipe</a></li>
+<li><a href="#savedSquadConfig">savedSquadConfig</a></li>
+<li><a href="#scavengerConversionSet">scavengerConversionSet</a></li>
+<li><a href="#seasonDefinition">seasonDefinition</a></li>
+<li><a href="#seasonDivisionDefinition">seasonDivisionDefinition</a></li>
+<li><a href="#seasonRewardTable">seasonRewardTable</a></li>
+<li><a href="#seasonLeagueDefinition">seasonLeagueDefinition</a></li>
+<li><a href="#starterGuild">starterGuild</a></li>
+<li><a href="#statMod">statMod</a></li>
+<li><a href="#statModSet">statModSet</a></li>
+<li><a href="#statProgression">statProgression</a></li>
+<li><a href="#territoryBattleDefinition">territoryBattleDefinition</a></li>
+<li><a href="#territoryTournamentDefinition">territoryTournamentDefinition</a></li>
+<li><a href="#territoryTournamentDivisionDefinition">territoryTournamentDivisionDefinition</a></li>
+<li><a href="#territoryTournamentLeagueDefinition">territoryTournamentLeagueDefinition</a></li>
+<li><a href="#territoryWarDefinition">territoryWarDefinition</a></li>
+<li><a href="#unitGuideDefintion">unitGuideDefintion</a></li>
+<li><a href="#warDefinition">warDefinition</a></li>
 </ul>
 </details>
 
@@ -98,8 +98,8 @@ This request will return data for the following objects:</summary>
 <summary><b><code>requestSegment: 3</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[relicTierDefinition](Game-Data#relictierdefinition)</li>
-<li>[units](Game-Data#units)</li>
+<li><a href="#relicTierDefinition">relicTierDefinition</a></li>
+<li><a href="#units">units</a></li>
 </ul>
 </details>
 
@@ -107,23 +107,23 @@ This request will return data for the following objects:</summary>
 <summary><b><code>requestSegment: 4</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[artifactDefinition](Game-Data#artifactdefinition)</li>
-<li>[artifactTierDefinition](Game-Data#artifacttierdefinition)</li>
-<li>[calendarCategoryDefinition](Game-Data#calendarcategorydefinition)</li>
-<li>[campaign](Game-Data#campaign)</li>
-<li>[conquestDefinition](Game-Data#conquestdefinition)</li>
-<li>[conquestMission](Game-Data#conquestmission)</li>
-<li>[consumableDefinition](Game-Data#consumabledefinition)</li>
-<li>[consumableType](Game-Data#consumabletype)</li>
-<li>[consumableTierDefinition](Game-Data#consumabletierdefinition)</li>
-<li>[dailyLoginRewardDefinition](Game-Data#dailyloginrewarddefinition)</li>
-<li>[datacronSet](Game-Data#datacronset)</li>
-<li>[datacronTemplate](Game-Data#datacrontemplate)</li>
-<li>[datacronAffixTemplateSet](Game-Data#datacronaffixtemplateset)</li>
-<li>[datacronHelpEntry](Game-Data#datacronhelpentry)</li>
-<li>[recommendedSquad](Game-Data#recommendedsquad)</li>
-<li>[territoryTournamentDailyRewardTable](Game-Data#territorytournamentdailyrewardtable)</li>
-<li>[unitGuideLayout](Game-Data#unitguidelayout)</li>
+<li><a href="#artifactDefinition">artifactDefinition</a></li>
+<li><a href="#artifactTierDefinition">artifactTierDefinition</a></li>
+<li><a href="#calendarCategoryDefinition">calendarCategoryDefinition</a></li>
+<li><a href="#campaign">campaign</a></li>
+<li><a href="#conquestDefinition">conquestDefinition</a></li>
+<li><a href="#conquestMission">conquestMission</a></li>
+<li><a href="#consumableDefinition">consumableDefinition</a></li>
+<li><a href="#consumableType">consumableType</a></li>
+<li><a href="#consumableTierDefinition">consumableTierDefinition</a></li>
+<li><a href="#dailyLoginRewardDefinition">dailyLoginRewardDefinition</a></li>
+<li><a href="#datacronSet">datacronSet</a></li>
+<li><a href="#datacronTemplate">datacronTemplate</a></li>
+<li><a href="#datacronAffixTemplateSet">datacronAffixTemplateSet</a></li>
+<li><a href="#datacronHelpEntry">datacronHelpEntry</a></li>
+<li><a href="#recommendedSquad">recommendedSquad</a></li>
+<li><a href="#territoryTournamentDailyRewardTable">territoryTournamentDailyRewardTable</a></li>
+<li><a href="#unitGuideLayout">unitGuideLayout</a></li>
 </ul>
 </details>
 
