@@ -413,7 +413,7 @@ implement HMAC signing and add the script below to it. Please refer to the [post
 run the pre-request script for each request in the collection](https://learning.postman.com/docs/writing-scripts/pre-request-scripts/#re-using-pre-request-scripts) so that you
 do not need to modify every request.
 
-Alternatively you can just import the following two files into Postman where it everything has already been implemented for you: [Collection Import](https://github.com/swgoh-utils/swgoh-comlink/raw/master/postman/swgoh-comlink.postman_collection.json?inline=false), [Environment Import](https://github.com/swgoh-utils/swgoh-comlink/raw/master/postman/swgoh-comlink.postman_environment.json?inline=false)
+Alternatively you can just import the following two files into Postman where it everything has already been implemented for you: [Collection Import](https://github.com/swgoh-utils/swgoh-comlink/blob/main/postman/swgoh-comlink.postman_collection.json), [Environment Import](https://github.com/swgoh-utils/swgoh-comlink/blob/main/postman/swgoh-comlink.postman_environment.json)
 
 Use the following steps to modify it to your setup:
 
