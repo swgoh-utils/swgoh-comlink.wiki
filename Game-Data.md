@@ -29,7 +29,7 @@ Used to indicate if you want all of the data at once or to request it in pieces.
 <summary><b><code>requestSegment: 1</code></b><br />
 This request will return data for the following objects:</summary>
 <ul>
-<li>[battleEnvironments](Game-Data#battleenvironments)</li>
+<li><a href="#battleenvironments">battleEnvironments</a></li>
 <li>[battleTargetingRule](Game-Data#battletargetingrule)</li>
 <li>[category](Game-Data#category)</li>
 <li>[effect](Game-Data#effect)</li>
