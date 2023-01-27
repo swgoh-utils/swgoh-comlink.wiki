@@ -14,6 +14,8 @@
    - [/data](Getting-Started#data)
    - [/player](Getting-Started#player)
    - [/playerArena](Getting-Started#playerarena)
+   - [/guild](Getting-Started#guild)
+   - [/getGuilds](Getting-Started#getGuilds)
 5. [Testing](Getting-Started#testing)
    - [Postman](Getting-Started#Postman)
 
@@ -21,7 +23,7 @@
 
 ## Setup
 SWGoH Comlink is provided in several ways:
-- **Docker Image:** An executable docker image can be obtained via the github container registry at `ghcr.io/swgoh-utils/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images.
+- **Docker Image:** An executable docker image can be obtained via the github container registry at `ghcr.io/swgoh-utils/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images. The docker image is multiplatform and can support amd64, x64, and arm64.
 - **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/swgoh-utils/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.
 
 It is recommended to run Comlink as a container.
@@ -60,7 +62,7 @@ If the port from the example above (3200) is already in use in your environment,
 
 The `-d` option instructs docker to run as a daemon, and `--restart always` makes it so that the container will always start with docker / restart if it crashes.
 
-If you are going to be running other services from the swgoh-tools projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
+If you are going to be running other services from the swgoh-utils projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
 
 ### Deploying with Github to Heroku
 If you do not want to use Docker to create your own applications and would like to just instantly host the service as is on Heroku you can use the following repos to help you quickly add it and get started.\
@@ -116,6 +118,15 @@ Detailed information about the returned data, examples of using it, and ways to 
 <br />
 
 ## Endpoints
+   - [/enums](Getting-Started#enums)
+   - [/metadata](Getting-Started#metadata)
+   - [/localization](Getting-Started#localization)
+   - [/data](Getting-Started#data)
+   - [/player](Getting-Started#player)
+   - [/playerArena](Getting-Started#playerarena)
+   - [/guild](Getting-Started#guild)
+   - [/getGuilds](Getting-Started#getGuilds)
+
 ### /enums
 Returns an object containing all of the game data enums.\
 **Request Method:** GET
@@ -287,6 +298,99 @@ Indicates if the data should be returned using the enum values instead of assign
 {
   "payload": {
     "allyCode": "596966614"
+  },
+  "enums": false
+}
+```
+
+<br />
+
+### /guild
+Returns a guild profile.\
+**Request Method:** POST
+
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. Contains guildId and includeRecentGuildActivityInfo.
+
+**`payload.guildId`** *String*\
+The guild id you want the profile of.
+
+**`payload.includeRecentGuildActivityInfo`** *Boolean* | Optional\
+Indicates including more info on recent guild events and members. Setting this to false will only include player ids for members. Default is false.
+
+**`enums`** *Boolean*\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload": {
+    "guildId": "jrl9Q-_CRDGdMyNjTQH1rQ",
+    "includeRecentGuildActivityInfo": true
+  },
+  "enums": false
+}
+```
+
+<br />
+
+### /getGuilds
+Searches for a guild based on criteria or name and then returns a small version of the guild(s) profile(s) that includes the guild id.\
+**Request Method:** POST
+
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. The properties this object will use will change depending upon which search method you choose. It will allows contain filterType, startIndex, and count. For searches by name it will contain name, for searches by criteria it will also contain searchCriteria.
+
+**`payload.filterType`** *Number*\
+The type of search you want to perform.
+>`4` = Search by name\
+>`5` = Search by criteria
+
+**`payload.startIndex`** *Number* | INACTIVE\
+Indicates which character to start at when doing a search by name. Currently this property is ignored by the game's server. Default is 0.
+
+**`payload.count`** *Number* | Optional\
+Indicates up-to how many guild results to return. Default is 10.
+
+**`payload.name`** *String* | Required for names\
+The guild name or a portion of the guild name to search for. Searches are not case sensitive.
+
+**`payload.searchCriteria`** *Object* | Required for searches\
+The object containing the criteria information to search for. Contains the properties minMemberCount, maxMemberCount, includeInviteOnly, minGuildGalacticPower, maxGuildGalacticPower, and recentTbParticipatedIn.
+
+**`payload.searchCriteria.minMemberCount`** *Number* | Optional\
+The minimum number of members already in the guild. Default is 1.
+
+**`payload.searchCriteria.maxMemberCount`** *Number* | Optional\
+The maximum number of members already in the guild. Default is 50.
+
+**`payload.searchCriteria.includeInviteOnly`** *Boolean* | Optional\
+Indicates including guilds that are set to invite only. Default is true.
+
+**`payload.searchCriteria.minGuildGalacticPower`** *Number* | Optional\
+The minimum total galactic power the guild is at. Default is 1.
+
+**`payload.searchCriteria.maxGuildGalacticPower`** *Number* | Optional\
+The maximum total galactic power the guild is at. Default is 500,000,000.
+
+**`payload.searchCriteria.recentTbParticipatedIn`** *Array* | Optional\
+An array of the Territory Battle id(s) that the guild has recently done.
+  
+**`enums`** *Boolean*\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload": {
+    "filterType": 5,
+    "count": 10,
+    "searchCriteria": {
+      "minGuildGalacticPower": 430000000,
+      "recentTbParticipatedIn": ["T05D"]
+    }
   },
   "enums": false
 }
