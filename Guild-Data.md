@@ -1,7 +1,8 @@
 ## Table of Contents
 1. [Getting the guild data](#getting-the-guild-data)
 2. [Returned guild data](#returned-guild-data)
-2. [getGuilds Endpoint](#getGuilds-endpoint)
+3. [getGuilds Endpoint](#getGuilds-endpoint)
+3. [Tips for usage](#tips)
 
 ## Getting the guild data
 To retrieve guild data from the api you will need to use the `/guild` endpoint. You will need to have the guild id in order to locate and return the guild profile. There are two ways to find the guild id; grabbing the <i>"guildId"</i> from either the [/player](Player-Data) endpoint or finding the guild using the [/getGuilds endpoint](Guild-Data#getGuilds-endpoint).  
@@ -18,7 +19,7 @@ Once you have the guild id the request body will look like this:
 }
 ```
 **`includeRecentActivityInfo`**\
-Specifies whether you want more details on member and event activity within the guild. Selecting false will return a smaller payload for those looking to just get a list of player ids for each member so they can get their rosters, while true will return the most recent activity for gear donations, daily activities contributions, raid ticket contributions, raid contribution, and territory war contributions.
+Specifies whether you want more details on member and event activity within the guild. Selecting false will return a smaller payload for those looking to just get a list of player ids for each member so they can get their rosters, while true will return the most recent activity for gear donations, daily activities contributions, raid ticket contributions, raid contribution, and territory war contributions. **Only activity within the last 60 days will display for Territory Wars, Raids, and Territory Battles with Territory Battles displaying the data from the run that had the most stars earned. Member contributions will only show current value for the duration between the Guild Reset, once the Guild Reset time hits all current values will go back to 0.**
 
 
 ## Returned guild data
@@ -201,3 +202,15 @@ The request body for criteria searches should look like the following:
   "enums": false
 }
 ```
+
+## Tips
+**1. Getting guild rosters**
+> If you do not have the guild id you will first need to use the `/player` endpoint using the known allycode and grab the *"guildId"* from the response. Once you have the guild id you will then need to use the `/guild` endpoint and parse the *"member"* field for each members *"playerId"*. You would then have to send each player id to the `/player` endpoint to grab the rest of the guild members rosters. It is a good practice to go ahead and save the first player response to the guild roster and excluding it from the list you grab from the guild endpoint so you are not calling the same profile more than once.
+
+**2. Getting daily Raid Tickets and Guild Activities**
+> Member contributions such as Raid Tickets and Guild Activities will reset back to 0 every day at the Guild Reset time. In order to retrieve the counts you will need to call the `/guild` endpoint and grab the results as close to the Guild Reset time as possible and then store the results some where.\
+\
+First you will need to know when the Guild Reset is, this is given in Epoch Time in the *"nextChallengesRefresh"* field. When you are ready to get the results you will need to go through each index in *"member"* grabbing the entries within *"memberContribution"* that have a *"type"* = 2 for Raid Tickets and *"type"* = 1 for Guild Tokens earned from completing Guild Activities. You will find the amounts within the *"currentValue"* field.
+
+**3. Tracking raid participation**
+> After grabbing the guild data from the `/guild` endpoint you will need to parse the *"recentRaidResult"* field searching the *"raidId"* field for the appropriate raids to track. Once you have found the raid you will need to go through each index in *"raidMember"* grabbing their *"playerId"* and *"memberProgress"* which indicates total damage done for all completed phases. Only ended raids will be displayed in this field so this can not be used to track live raid progress.
