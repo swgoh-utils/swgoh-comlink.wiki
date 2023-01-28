@@ -160,9 +160,44 @@ The returned data will look similar to this:
 **`duration`**: The amount of time in seconds it took to defeat the raid.\
 **`progress`**: Currently not used.\
 **`endTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the raid ended at.\
-**`outcome`**: The result of the raid attempt where 1 = Completed, 2 = Expired, 3 = In Progress, 4 = Abandoned, 5 = Simmed and 0 = Not attempted\
+**`outcome`**: The result of the raid attempt where 1 = Completed, 2 = Expired, 3 = In Progress, 4 = Abandoned, 5 = Simmed and 0 = Not attempted
 
 The difficulty of the raid is specified in the <i>"identifier"</i> within <i>"campaignMissionId"</i> where DIFF01 to DIFF06 typically represent Tier 1-6 unless there is only 1 difficulty for the raid, and HEROIC80 and HEROIC85 are both Heroic tiers.
 
 ## getGuilds endpoint
-To be added
+The `/getGuilds` endpoint allows for searching for a guild by name or by criteria. The searches are not case sensitive and will find every guild, up to the set count limit, that contains the search name or meets the search criteria. The results will also not be in any specific order so most relevant results will not always be at the top. Only the [profile portion of guild data](Guild-Data#profile-data) is returned for each found guild in the response.
+
+The type of filter to use must be indicated and payload properties must only include the appropriate properties for that filter. It is important to note that this endpoint utilizes the Guild Search feature within the game and is designed to return the same results you would find using it within the game. For details on the request parameters see [Getting Started](Getting-Started#/getGuilds).
+
+### Guild search by name
+The request body for name searches should look like the following:
+ ```json
+{
+  "payload": {
+    "filterType": 4,
+    "count": 10,
+    "name": "HothSkiPatrol"
+  },
+  "enums": false
+}
+```
+
+### Guild search by criteria
+The request body for criteria searches should look like the following:
+ ```json
+{
+  "payload": {
+    "filterType": 5,
+    "count": 10,
+    "searchCriteria": {
+      "minMemberCount": 25,
+      "maxMemberCount": 45,
+      "minGuildGalacticPower": 430000000,
+      "maxGuildGalacticPower": 430000000,
+      "recentTbParticipatedIn": ["T05D"],
+      "includeInviteOnly": true
+    }
+  },
+  "enums": false
+}
+```
