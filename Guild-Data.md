@@ -104,10 +104,65 @@ The returned data will look similar to this:
 **`leagueId`**: The name of the current GAC league the member is in.
 
 ### Profile Data
-To be added
+The returned data will look similar to this:
+<pre>
+{
+  "messageCriteriaKey":  []
+  "raidLaunchConfig": […]
+  "guildEventTracker": […]
+  "id": "jrl9Q-_CRDGdMyNjTQH1rQ"
+  "name": "MΔW"
+  "externalMessageKey": "#1 TW guild. 40 *s & 50/…619 or Chiss#0066 MΔW-C"
+  "logoBackground": ""
+  "enrollmentStatus": 2
+  "trophy": 0
+  "memberCount": 50
+  "memberMax": 50
+  "level": 1
+  "rank": 0
+  "levelRequirement": 20
+  "raidWin": 0
+  "leaderboardScore": "0"
+  "bannerColorId": "red_white"
+  "bannerLogoId": "guild_icon_empire"
+  "guildGalacticPower": "595835461"
+  "chatChannelId": "guild-{jrl9Q-_CRDGdMyNjTQH1rQ}"
+  "guildType": ""
+  "guildGalacticPowerForRequirement": "595835461"
+}
+</pre>
+**`raidLaunchConfig`**: List of each raid with information on auto launching, join period duration, and if it is on sim.\
+**`guildEventTracker`**: List of Territory Battles completed within the last 60 days that includes information on number of stars obtained, end time, and the id for the Territory Battle. Only shows the details for the specific Territory Battle where the highest obtained stars were acheived for it.\
+**`id`**: The GUID for the guild.\
+**`name`**: The name of the guild.\
+**`externalMessageKey`**: The public guild message about the guild.\
+**`memberCount`**: Current number of members in the guild.\
+**`memberMax`**: Max number of members that can be in the guild.\
+**`levelRequirement`**: Required Player Level to join the guild.\
+**`guildGalacticPower`**: Total amount of Galactic Power for all members of the guild.
 
 ### Raid data
-To be added
+The returned data will look similar to this:
+<pre>
+{
+  "raidMember": [],
+  "raidId": "rancor_challenge",
+  "identifier": {},
+  "duration": "80813",
+  "progress": 0,
+  "endTime": "1674584862",
+  "outcome": 1
+}
+</pre>
+**`raidMember`**: List of all guild members and summary of their performance in the raid. Includes the player id, damage dealt (memberProgress), and rank for that raid.\
+**`raidId`**: The id used to identify the raid.\
+**`identifier`**: Identifiers used in the campaign collection to identify the raid.\
+**`duration`**: The amount of time in seconds it took to defeat the raid.\
+**`progress`**: Currently not used.\
+**`endTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the raid ended at.\
+**`outcome`**: The result of the raid attempt where 1 = Completed, 2 = Expired, 3 = In Progress, 4 = Abandoned, 5 = Simmed and 0 = Not attempted\
+
+The difficulty of the raid is specified in the <i>"identifier"</i> within <i>"campaignMissionId"</i> where DIFF01 to DIFF06 typically represent Tier 1-6 unless there is only 1 difficulty for the raid, and HEROIC80 and HEROIC85 are both Heroic tiers.
 
 ## getGuilds endpoint
 To be added
