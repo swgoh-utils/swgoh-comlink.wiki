@@ -1,6 +1,16 @@
 ## Table of Contents
 - [Can this get unequipped gear and mods?](#q-can-this-get-unequipped-gear-and-mods)
+- [Can this do things for me in the game such as opening bronzium packs or leveling up mods?](#q-can-this-do-things-for-me-in-the-game-such-as-opening-bronzium-packs-or-leveling-up-mods)
+- [Are there or will there be premium features?](#q-are-there-or-will-there-be-premium-features)
+- [What are the rate limits?](#q-what-are-the-rate-limits)
+- [Can I get access to the source?](#q-can-i-get-access-to-the-source)
+- [Will this ever support things that require logging in as a specific user?](#q-will-this-ever-support-things-that-require-logging-in-as-a-specific-user)
+- [What if I need to run multiple copies of comlink on a cloud host provider that has the same IP?](#Q-What-if-I-need-to-run-multiple-copies-of-comlink-on-a-cloud-host-provider-that-has-the-same-ip)
+- [Why does it force me to upgrade my client?](#Q-Why-does-it-force-me-to-upgrade-my-client)
+- [Why does my roster not include GP or stats for each unit?](#q-why-does-my-roster-not-include-gp-or-stats-for-each-unit)
+- [Why is the guild data only showing player ids?](#Q-Why-is-the-guild-data-only-showing-player-ids)
 
+## Questions
 #### Q: Can this get unequipped gear and mods?
 **A:** No. This api can only access publicly displayed information within the game so any information that is behind a login can not be obtained using it. Information that requires a login includes:
 - unequipped gear
@@ -30,3 +40,9 @@
 
 #### Q: Why does it force me to upgrade my client?
 **A:** The client contains a failsafe to force you to update in case 2 major game releases have happened since the version of the client that you're using was published based off of.  This is to help ensure that if there are any necessary updates, you will pick them up at least every few months.  There's also the possibility that CG will ask for changes to the behavior of the client, which wouldn't be possible if they continued to function indefinitely.
+
+#### Q: Why does my roster not include GP or stats for each unit?
+**A:** Stats and Galactic Power for units is calculated on the server side for the game and not stored in the game data or player data. These values must be calculated using the same or similar formulas the game servers use which looks at several different things within the game data. The best way to get stats and GP is to use [SWGOH Stats](https://github.com/swgoh-utils/swgoh-stats), alternatively you could also just adapt [Crinolo's Stat Calculator](https://github.com/Crinolo/swgoh-stat-calc) and [Crinolo's Data Builder](https://github.com/Crinolo/swgoh-stat-calc-dataBuilder) to your own projects.
+
+#### Q: Why is the guild data only showing player ids?
+**A:** You must set the property "includeRecentActivityInfo" to true in the request body. See [Guild Data](Guild-Data) for more details.
