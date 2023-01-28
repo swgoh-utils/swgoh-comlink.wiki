@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Can this get unequipped gear and mods?](#Can-this-get-unequipped-gear-and-mods)
+- [Can this get unequipped gear and mods?](#q-can-this-get-unequipped-gear-and-mods)
 
 #### Q: Can this get unequipped gear and mods?
 **A:** No. This api can only access publicly displayed information within the game so any information that is behind a login can not be obtained using it. Information that requires a login includes:
