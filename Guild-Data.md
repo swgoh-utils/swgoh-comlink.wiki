@@ -84,24 +84,23 @@ The returned data will look similar to this:
 }
 </pre>
 **`memberContribution`**: Details about the member's most recent contribution to donations, raid tickets, and guild activities and their lifetime values.\
-**Type**: 
-- 1 = Guild Activities (Guild Tokens Contributed)
-- 2 = Raid Tickets
-- 3 = Gear Dontations
-
-**`seasonStatus`**: A list of the last three Grand Arena seasons that contains information about start and end times, points, league, and division.\ 
-**`playerId`**: The player's assigned GUID.\ 
-**`playerName`**: The player's in-game name.\ 
-**`playerLevel`**: The player's level.\ 
-**`memberLevel`**: The current rank of the player within the guild.\ 
-**`guildXp`**: Not currently used or returned.\ 
-**`lastActivityTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the player last logged into the game.\ 
-**`squadPower`**: The total Galactic Power of the member's Squad Arena team.\ 
-**`guildJoinTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the player joined the guild.\ 
-**`galacticPower`**: The total Galactic Power of all units the member has.\ 
-**`playerTitle`**: The player's selected in-game title.\ 
-**`playerPortrait`**: The player's selected in-game portrait.\ 
-**`lifetimeSeasonScore`**: The lifetime GAC score for the player. This is no longer used as the old GAC system no longer exists.\ 
+**Type**:\
+1 = Guild Activities (Guild Tokens Contributed)\
+2 = Raid Tickets\
+3 = Gear Dontations\
+**`seasonStatus`**: A list of the last three Grand Arena seasons that contains information about start and end times, points, league, and division.\
+**`playerId`**: The player's assigned GUID.\
+**`playerName`**: The player's in-game name.\
+**`playerLevel`**: The player's level.\
+**`memberLevel`**: The current rank of the player within the guild.\
+**`guildXp`**: Not currently used or returned.\
+**`lastActivityTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the player last logged into the game.\
+**`squadPower`**: The total Galactic Power of the member's Squad Arena team.\
+**`guildJoinTime`**: The [epoch time](https://www.epochconverter.com/) in seconds that the player joined the guild.\
+**`galacticPower`**: The total Galactic Power of all units the member has.\
+**`playerTitle`**: The player's selected in-game title.\
+**`playerPortrait`**: The player's selected in-game portrait.\
+**`lifetimeSeasonScore`**: The lifetime GAC score for the player. This is no longer used as the old GAC system no longer exists.\
 **`leagueId`**: The name of the current GAC league the member is in.
 
 ### Profile Data
