@@ -64,10 +64,10 @@ The `-d` option instructs docker to run as a daemon, and `--restart always` make
 
 If you are going to be running other services from the swgoh-utils projects and want them to be able to talk to each other directly on the same network, it's convenient to create a network for them such as `docker network create swgoh-comlink`.  This way they can address each other using the service name and internal ports, such as `http://swgoh-comlink:3000` rather than using the public IP address of your host, such as `http://192.168.1.100:3200`.
 
-### Deploying with Github to Heroku
-If you do not want to use Docker to create your own applications and would like to just instantly host the service as is on Heroku you can use the following repos to help you quickly add it and get started.\
-[SWGOH Comlink deploy to Heroku](https://github.com/swgoh-utils/heroku-swgoh-comlink)\
-[SWGOH Stats deploy to Heroku](https://github.com/swgoh-utils/heroku-swgoh-stats)
+### Deploying with Github
+If you do not want to use Docker to create your own applications and would like to just instantly host the service as is on a hosting service you can use the following repos to help you quickly add it and get started.\
+[SWGOH Comlink](https://github.com/swgoh-utils/deploy-swgoh-comlink)\
+[SWGOH Stats](https://github.com/swgoh-utils/deploy-swgoh-stats)
 
 
 ## HMAC signing
