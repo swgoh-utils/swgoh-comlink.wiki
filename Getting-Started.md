@@ -21,7 +21,7 @@
 
 <br />
 
-## Setup
+## SETUP
 SWGoH Comlink is provided in several ways:
 - **Docker Image:** An executable docker image can be obtained via the github container registry at `ghcr.io/swgoh-utils/swgoh-comlink:latest`. This image can be imported into [Docker&#8599;](https://www.docker.com/) or any other container runtime environment that accepts Docker Images. The docker image is multiplatform and can support amd64, x64, and arm64.
 - **Binary executable:** A binary can be downloaded from [github&#8599;](https://github.com/swgoh-utils/swgoh-comlink/releases). Binaries are provided on a best effort basis with each release.
@@ -69,8 +69,9 @@ If you do not want to use Docker to create your own applications and would like 
 [SWGOH Comlink](https://github.com/swgoh-utils/deploy-swgoh-comlink)\
 [SWGOH Stats](https://github.com/swgoh-utils/deploy-swgoh-stats)
 
+<br />
 
-## HMAC signing
+## HMAC SIGNING
 
 To prevent tampering with messages, replay attacks, or unauthorized access,
 an implementation of hash message authentication code (HMAC) is provided.
@@ -104,8 +105,9 @@ the system clock times do not match, you may need to adjust the max/min drift
 environment variables to allow more tolerance for the difference in timestamps
 so that the messages are accepted.
 
+<br />
 
-## Documentation
+## DOCUMENTATION
 ### Built in documentation
 There is an openapi.json file and Redoc UI interface (api-docs) served from the service that can be accessed from a web browser at [http://localhost:3000/](http://localhost:3000/) where 3000 is the port number you have it set to. They both contain the same information discussing the endpoints and schemas the api has.
 
@@ -117,24 +119,16 @@ Detailed information about the returned data, examples of using it, and ways to 
 
 <br />
 
-## Endpoints
-   - [/enums](Getting-Started#enums)
-   - [/metadata](Getting-Started#metadata)
-   - [/localization](Getting-Started#localization)
-   - [/data](Getting-Started#data)
-   - [/player](Getting-Started#player)
-   - [/playerArena](Getting-Started#playerarena)
-   - [/guild](Getting-Started#guild)
-   - [/getGuilds](Getting-Started#getGuilds)
-
+## ENDPOINTS
 ### /enums
-Returns an object containing all of the game data enums.\
-**Request Method:** GET
+<details><summary>Returns an object containing all of the game data enums.</summary>
 
-<br />
+**Request Method:** GET
+</details>
 
 ### /metadata
-Returns the metadata for the game.\
+<details><summary>Returns the metadata for the game.</summary>
+
 **Request Method:** POST
 
 ##### Parameters
@@ -177,12 +171,13 @@ Indicates if the data should be returned using the enum values instead of assign
   "enums": false
 }
 ```
-
-<br />
+</details>
 
 ### /localization
-Returns multiple objects containing values for names and descriptions for several different languages.\
+<details><summary>Returns multiple objects containing values for names and descriptions for several different languages.</summary>
+
 **Request Method:** POST
+
 ##### Parameters
 **`payload`** *Object*\
 The object containing request information. Contains id.
@@ -205,14 +200,15 @@ Indicates if the data should be returned using the enum values instead of assign
   "unzip": true
 }
 ```
-
-<br />
+</details>
 
 ### /data
-Returns multiple objects containing various different game data. The data can be returned in one large request or in multiple small requests.\
+<details><summary>Returns multiple objects containing various different game data. The data can be returned in one large request or in multiple small requests.</summary>
+
 **Request Method:** POST
 
 ##### Parameters
+
 **`payload`** *Object*\
 The object containing request information. Contains version, includePveUnits and requestSegment.
 
@@ -244,11 +240,11 @@ Indicates if the data should be returned using the enum values instead of assign
  "enums": false
 }
 ```
-
-<br />
+</details>
 
 ### /player
-Returns a players profile including roster.\
+<details><summary>Returns a players profile including roster.</summary>
+
 **Request Method:** POST
 
 ##### Parameters
@@ -273,11 +269,11 @@ Indicates if the data should be returned using the enum values instead of assign
   "enums": false
 }
 ```
-
-<br />
+</details>
 
 ### /playerArena
-Returns only a players arena profile. Includes Squad Arena, Fleet Arena, and Grand Arena.\
+<details><summary>Returns only a players arena profile. Includes Squad Arena, Fleet Arena, and Grand Arena.</summary>
+
 **Request Method:** POST
 
 ##### Parameters
@@ -302,11 +298,11 @@ Indicates if the data should be returned using the enum values instead of assign
   "enums": false
 }
 ```
-
-<br />
+</details>
 
 ### /guild
-Returns a guild profile.\
+<details><summary>Returns a guild profile.</summary>
+
 **Request Method:** POST
 
 ##### Parameters
@@ -332,11 +328,11 @@ Indicates if the data should be returned using the enum values instead of assign
   "enums": false
 }
 ```
-
-<br />
+</details>
 
 ### /getGuilds
-Searches for a guild based on criteria or name and then returns a small version of the guild(s) profile(s) that includes the guild id.\
+<details><summary>Searches for a guild based on criteria or name and then returns a small version of the guild(s) profile(s) that includes the guild id.</summary>
+
 **Request Method:** POST
 
 ##### Parameters
@@ -395,10 +391,11 @@ Indicates if the data should be returned using the enum values instead of assign
   "enums": false
 }
 ```
+</details>
 
 <br />
 
-## Testing
+## TESTING
 ### Postman
 To test using [Postman](https://www.postman.com/) you will need to first have Comlink running.
 
