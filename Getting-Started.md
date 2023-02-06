@@ -1,3 +1,5 @@
+See the [wiki homepage](https://github.com/swgoh-utils/swgoh-comlink/wiki) to learn more about getting assets, stats, and using Comlink with Google Sheets.
+ 
 ## Table of Contents
 1. [Setup](Getting-Started#setup)
    - [Environment Variables](Getting-Started#environment-variables)
