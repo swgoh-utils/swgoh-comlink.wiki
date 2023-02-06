@@ -348,7 +348,7 @@ The type of search you want to perform.
 Indicates which character to start at when doing a search by name. Currently this property is ignored by the game's server. Default is 0.
 
 **`payload.count`** *Number* | Optional\
-Indicates up-to how many guild results to return. Default is 10.
+Indicates up-to how many guild results to return. Default is 10, max is 10,000.
 
 **`payload.name`** *String* | Required for names\
 The guild name or a portion of the guild name to search for. Searches are not case sensitive.
