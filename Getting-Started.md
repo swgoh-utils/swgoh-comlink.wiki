@@ -16,6 +16,7 @@
    - [/playerArena](Getting-Started#playerarena)
    - [/guild](Getting-Started#guild)
    - [/getGuilds](Getting-Started#getGuilds)
+   - [/getEvents](Getting-Started#getEvents)
 5. [Testing](Getting-Started#testing)
    - [Postman](Getting-Started#Postman)
 
@@ -388,6 +389,23 @@ Indicates if the data should be returned using the enum values instead of assign
       "recentTbParticipatedIn": ["T05D"]
     }
   },
+  "enums": false
+}
+```
+</details>
+
+### /getEvents
+<details><summary>Returns a list of all events that are currently displayed and scheduled to appear in-game. This excludes all guild events and Proving Grounds, but will include all Training events, Journey Guide events and several instances of GAC. It allows for seeing the start and end-time of the events along with unlock requirements a few other details.</summary>
+
+**Request Method:** POST
+
+##### Parameters
+**`enums`** *Boolean* | Optional\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
   "enums": false
 }
 ```
