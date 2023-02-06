@@ -166,7 +166,7 @@ The returned data will look similar to this:
 The difficulty of the raid is specified in the <i>"identifier"</i> within <i>"campaignMissionId"</i> where DIFF01 to DIFF06 typically represent Tier 1-6 unless there is only 1 difficulty for the raid, and HEROIC80 and HEROIC85 are both Heroic tiers.
 
 ## getGuilds endpoint
-The `/getGuilds` endpoint allows for searching for a guild by name or by criteria. The searches are not case sensitive and will find every guild, up to the set count limit, that contains the search name or meets the search criteria. The results will also not be in any specific order so most relevant results will not always be at the top. Only the [profile portion of guild data](Guild-Data#profile-data) is returned for each found guild in the response.
+The `/getGuilds` endpoint allows for searching for a guild by name or by criteria. The searches are not case sensitive and will find every guild, up to the set count limit (max 10,000), that contains the search name or meets the search criteria. The results will also not be in any specific order so most relevant results will not always be at the top. Only the [profile portion of guild data](Guild-Data#profile-data) is returned for each found guild in the response.
 
 The type of filter to use must be indicated and payload properties must only include the appropriate properties for that filter. It is important to note that this endpoint utilizes the Guild Search feature within the game and is designed to return the same results you would find using it within the game. For details on the request parameters see [Getting Started](Getting-Started#getGuilds).
 
