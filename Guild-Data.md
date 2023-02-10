@@ -13,7 +13,7 @@ Once you have the guild id the request body will look like this:
 {
   "payload":{
         "guildId": "jrl9Q-_CRDGdMyNjTQH1rQ",
-        "includeRecentActivityInfo": true
+        "includeRecentGuildActivityInfo": true
   },
   "enums": false
 }
@@ -208,11 +208,11 @@ The request body for criteria searches should look like the following:
 > If you do not have the guild id you will first need to use the `/player` endpoint using the known allycode and grab the *"guildId"* from the response. Once you have the guild id you will then need to use the `/guild` endpoint and parse the *"member"* field for each members *"playerId"*. You would then have to send each player id to the `/player` endpoint to grab the rest of the guild members rosters. It is a good practice to go ahead and save the first player response to the guild roster and excluding it from the list you grab from the guild endpoint so you are not calling the same profile more than once.
 
 **2. Getting daily Raid Tickets and Guild Activities**
-> Member contributions such as Raid Tickets and Guild Activities will reset back to 0 every day at the Guild Reset time. In order to retrieve the counts you will need to call the `/guild` endpoint and grab the results as close to the Guild Reset time as possible and then store the results some where.\
+> Daily member contributions such as Raid Tickets, Donations and Guild Activities will reset back to 0 every day at the Guild Reset time. In order to retrieve the counts you will need to call the `/guild` endpoint and grab the results as close to the Guild Reset time as possible and then store the results some where. All lifetime values update with current values which updates immediately in the game. However, Guild Activities does not update current value when the Guild Tokens are earned, instead the displayed daily amount corresponds to collecting the previous daily guild activity reward from your in-game inbox. If someone skips collecting it then they will show 0 daily Guild Tokens earned until they collect it.\
 \
 First you will need to know when the Guild Reset is, this is given in Epoch Time in the *"nextChallengesRefresh"* field. When you are ready to get the results you will need to go through each index in *"member"* grabbing the entries within *"memberContribution"* that have a *"type"* = 2 for Raid Tickets and *"type"* = 1 for Guild Tokens earned from completing Guild Activities. You will find the amounts within the *"currentValue"* field.\
 \
-Alternatively you could just grab the *"lifetimeValue"* before and after the guild reset and calculate how much it increased. Lifetime value is not updated until after guild reset so it is safe to grab any time before the reset or anytime after. This can allow just running a script to look at it after the reset when the previous amount is stored somewhere to reference.
+Alternatively if you have the history of it saved you can just grab the values once a day to compare using a similar formula to (lifetimeValue - currentValue) - previousLifetime. Then, lifetimeValue - currentValue would then become the new previousLifetime for the next calculation.
 
 **3. Tracking raid participation**
-> After grabbing the guild data from the `/guild` endpoint you will need to parse the *"recentRaidResult"* field searching the *"raidId"* field for the appropriate raids to track. Once you have found the raid you will need to go through each index in *"raidMember"* grabbing their *"playerId"* and *"memberProgress"* which indicates total damage done for all completed phases. Only ended raids will be displayed in this field so this can not be used to track live raid progress.
+> After grabbing the guild data from the `/guild` endpoint you will need to parse the *"recentRaidResult"* field searching the *"raidId"* field for the appropriate raids to track. Once you have found the raid you will need to go through each index in *"raidMember"* grabbing their *"playerId"* and *"memberProgress"* which indicates total damage done for all completed phases. Only ended raids that have been successfully completed will be displayed in this field so this can not be used to track live raid progress.
