@@ -45,4 +45,4 @@
 **A:** Stats and Galactic Power for units is calculated on the server side for the game and not stored in the game data or player data. These values must be calculated using the same or similar formulas the game servers use which looks at several different things within the game data. The best way to get stats and GP is to use [SWGOH Stats](https://github.com/swgoh-utils/swgoh-stats), alternatively you could also just adapt [Crinolo's Stat Calculator](https://github.com/Crinolo/swgoh-stat-calc) and [Crinolo's Data Builder](https://github.com/Crinolo/swgoh-stat-calc-dataBuilder) to your own projects.
 
 #### Q: Why is the guild data only showing player ids?
-**A:** You must set the property "includeRecentActivityInfo" to true in the request body. See [Guild Data](Guild-Data) for more details.
+**A:** You must set the property "includeRecentGuildActivityInfo" to true in the request body. See [Guild Data](Guild-Data) for more details.
