@@ -39,8 +39,8 @@ The name of your tool/application that will be used to identify your tool in the
 Specifies which port to expose. Default is `3000`. Can also be specified using the `--port` or `-p` flag at the command line. The chosen number is more important to set when not using Docker. When running using docker it doesn't matter as much, you just need to set the external port.
 - **`ACCESS_KEY`** - used as the "public" key included in requests from users as part of the HMAC signing process
 - **`SECRET_KEY`** - used as the "private" key in the HMAC signing process
-- **`HMAC_MAX_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the past).  Helps prevent replay attacks.  Defaults to `30` seconds.
-- **`HMAC_MIN_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the future).  Helps prevent replay attacks. Defaults to `30` seconds.
+- **`HMAC_MAX_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the future).  Helps prevent replay attacks.  Defaults to `30` seconds.
+- **`HMAC_MIN_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the past).  Helps prevent replay attacks. Defaults to `0` seconds, can be a negative number.
 
 ### Deploying with Docker
 
