@@ -40,7 +40,7 @@ Specifies which port to expose. Default is `3000`. Can also be specified using t
 - **`ACCESS_KEY`** - used as the "public" key included in requests from users as part of the HMAC signing process
 - **`SECRET_KEY`** - used as the "private" key in the HMAC signing process
 - **`HMAC_MAX_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the future).  Helps prevent replay attacks.  Defaults to `30` seconds.
-- **`HMAC_MIN_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the past).  Helps prevent replay attacks. Defaults to `0` seconds, can be a negative number.
+- **`HMAC_MIN_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the past).  Helps prevent replay attacks. Defaults to `-30` seconds.
 
 ### Deploying with Docker
 
