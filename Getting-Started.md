@@ -37,10 +37,16 @@ It is recommended to run Comlink as a container.
 The name of your tool/application that will be used to identify your tool in the requests sent to the games APIs. Can also be specified using the `--name` or `-n` flag at the command line, but the environment variable method is recommended.
 - **`PORT`** | Optional \
 Specifies which port to expose. Default is `3000`. Can also be specified using the `--port` or `-p` flag at the command line. The chosen number is more important to set when not using Docker. When running using docker it doesn't matter as much, you just need to set the external port.
-- **`ACCESS_KEY`** - used as the "public" key included in requests from users as part of the HMAC signing process
-- **`SECRET_KEY`** - used as the "private" key in the HMAC signing process
-- **`HMAC_MAX_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the future).  Helps prevent replay attacks.  Defaults to `30` seconds.
-- **`HMAC_MIN_DRIFT`** - The amount of time you would like a request to be valid for, in seconds (in the past).  Helps prevent replay attacks. Defaults to `-30` seconds.
+- **`ACCESS_KEY`** | Optional\
+Used as the "public" key in the HMAC signing process, using this will limit access to only those with the valid keys.
+- **`SECRET_KEY`** | Optional\
+Used as the "private" key in the HMAC signing process, using this will limit access to only those with the valid keys.
+- **`HMAC_MAX_DRIFT`** | Optional\
+The amount of time you would like a request to be valid for, in seconds (in the future). Used with HMAC signing process to adjust timestamps if receiving errors. Defaults to `30` seconds.
+- **`HMAC_MIN_DRIFT`** | Optional\
+The amount of time you would like a request to be valid for, in seconds (in the past).  Used with HMAC signing process to adjust timestamps if receiving errors. Defaults to `-30` seconds.
+- **`LOG_LEVEL`** | Optional\
+The level of logging to surface. Valid values are: `error`, `warn`, `info`, and `debug`. Default is `info`.
 
 ### Deploying with Docker
 
