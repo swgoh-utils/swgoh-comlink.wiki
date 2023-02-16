@@ -428,7 +428,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ##### Parameters
 **`payload`** *Object*\
-The object containing request information. The properties this object will use will change depending upon which search method you choose. It will always contain _leaderboardType_. For GAC Bracket leaderboards it will contain _eventInstanceId_ and _groupId_, for GAC league leaderboards it will also contain _league_ and _division_.
+The object containing request information. The properties this object will use will change depending upon which leaderboard you want. It will always contain _leaderboardType_. For GAC Bracket leaderboards it will contain _eventInstanceId_ and _groupId_, for GAC league leaderboards it will also contain _league_ and _division_.
 
 **`payload.leaderboardType`** *Number*\
 The type of leaderboard you want to get.
@@ -480,6 +480,71 @@ Indicates if the data should be returned using the enum values instead of assign
     "leaderboardType": 6,
     "league": 100,
     "division": 25
+  },
+  "enums": false
+}
+```
+</details>
+
+### /getGuildLeaderboard
+<details><summary>Returns the specified guild leaderboard.</summary>
+
+**Request Method:** POST
+
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. It will always contain _leaderboardId_ and _count_.
+
+**`payload.leaderboardId`** *Array*\
+An array of objects containing the properties needed for the request. The properties needed will vary by leaderboard but they all contain _leaderboardType_ and _monthOffset_.
+
+**`payload.leaderboardId.leaderboardType`** *Number*\
+The leaderboard id you want to get.
+>`0` = Total Raid Points\
+>`2` = Specific Raid Points\
+>`3` = Galactic Power\
+>`4` = Territory Battle _NOTE: Based on stars_\
+>`5` = Territory Wars _NOTE: Accumulation of defeated GP_
+
+**`payload.leaderboardId.monthOffset`** *Number* | Optional\
+Used to indicate getting the current month or previous month data.
+>`0` = Current month data\
+>`1` = Previous month data
+
+**`payload.leaderboardId.defId`** *String* | Required for leaderboardType 2, 4, 5\
+Indicates the specific event you want the leaderboard data for.
+>Raids (2)\
+>`sith_raid` = Sith Triumverate\
+>`rancor` = The Pit\
+>`aat` = Tank Takedown\
+>`rancor_challenge` = The Pit: Challenge Tier\
+>Territory Battles (4)\
+>`t01D` = Rebel Assault\
+>`t02D` = Imperial Retaliation\
+>`t03D` = Separatist Might\
+>`t04D` = Republic Offensive\
+>`t05D` = Rise of the Empire\
+>Territory Wars (5)\
+>`TERRITORY_WAR_LEADERBOARD` = Territory War
+
+**`payload.count`** *Number* | Optional\
+Indicates up-to how many guild results to return. Default is 200, max is 200.
+
+**`enums`** *Boolean* | Optional\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{
+  "payload" : {
+    "leaderboardId":[
+      { 
+        "leaderboardType": 4,
+        "defId": "t05D",
+        "monthOffset": 0
+      }
+    ],
+    "count": 100 
   },
   "enums": false
 }
