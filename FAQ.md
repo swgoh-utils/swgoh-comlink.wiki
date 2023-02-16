@@ -49,6 +49,6 @@
 **A:** You must set the property "includeRecentGuildActivityInfo" to true in the request body. See [Guild Data](Guild-Data) for more details.
 
 #### Q: Can Comlink give me best mod recommendations?
-**A:** There is no endpoint that can give you best mod recommendations, but you can build it yourself with data collected from Comlink.\
+**A:** There is no endpoint that can give you best mod recommendations, but you can build it yourself with data collected from Comlink.
 
 You would start by grabbing the top 100 guild ids using [/getGuildLeaderboard](/swgoh-utils/swgoh-comlink/wiki/Getting-Started#getGuildLeaderboard) for whatever leaderboard you want to use for it. Ideas for leaderboards to use includes top guilds by Galactic Power which are typically used for general best mods, with Territory Wars being used for PVP. Alternatively GAC data can also be used for PVP, but requires storing a lot more data to analyze rather than calling a single endpoint. Once you have all the guild ids you would just follow the process of getting each player id in each guild and then running them all in [/player](/swgoh-utils/swgoh-comlink/wiki/Player-Data) endpoint. You can then store whatever information you would like about the mods so you can access it with your applications.
