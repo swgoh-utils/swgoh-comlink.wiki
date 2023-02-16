@@ -1,6 +1,6 @@
 ## Table of Contents
-- [Can this get unequipped gear and mods?](#q-can-this-get-unequipped-gear-and-mods)
-- [Can this do things for me in the game such as opening bronzium packs or leveling up mods?](#q-can-this-do-things-for-me-in-the-game-such-as-opening-bronzium-packs-or-leveling-up-mods)
+- [Can Comlink get unequipped gear and mods?](#q-can-this-get-unequipped-gear-and-mods)
+- [Can Comlink do things for me in the game such as opening bronzium packs or leveling up mods?](#q-can-this-do-things-for-me-in-the-game-such-as-opening-bronzium-packs-or-leveling-up-mods)
 - [Are there or will there be premium features?](#q-are-there-or-will-there-be-premium-features)
 - [What are the rate limits?](#q-what-are-the-rate-limits)
 - [Can I get access to the source?](#q-can-i-get-access-to-the-source)
@@ -9,9 +9,10 @@
 - [Why does it force me to upgrade my client?](#Q-Why-does-it-force-me-to-upgrade-my-client)
 - [Why does my roster not include GP or stats for each unit?](#q-why-does-my-roster-not-include-gp-or-stats-for-each-unit)
 - [Why is the guild data only showing player ids?](#Q-Why-is-the-guild-data-only-showing-player-ids)
+- [Can Comlink give me best mod recommendations?](#q-can-comlink-give-me-best-mod-recommendations)
 
 ## Questions
-#### Q: Can this get unequipped gear and mods?
+#### Q: Can Comlink get unequipped gear and mods?
 **A:** No. This api can only access publicly displayed information within the game so any information that is behind a login can not be obtained using it. Information that requires a login includes:
 - unequipped gear
 - unequipped mods
@@ -20,7 +21,7 @@
 - All running Territory War information including member leaderboards, combat logs, participation
 - active raids
 
-#### Q: Can this do things for me in the game such as opening bronzium packs or leveling up mods?
+#### Q: Can Comlink do things for me in the game such as opening bronzium packs or leveling up mods?
 **A:** No. This api only accesses information provided publicly by Capital Games. It will not connect you to any player accounts within the game.
 
 #### Q: Are there or will there be premium features?
@@ -46,3 +47,8 @@
 
 #### Q: Why is the guild data only showing player ids?
 **A:** You must set the property "includeRecentGuildActivityInfo" to true in the request body. See [Guild Data](Guild-Data) for more details.
+
+#### Q: Can Comlink give me best mod recommendations?
+**A:** There is no endpoint that can give you best mod recommendations, but you can build it yourself with data collected from Comlink.\
+
+You would start by grabbing the top 100 guild ids using `/getGuildLeaderboard` for whatever leaderboard you want to use for it. Ideas for leaderboards to use includes top guilds by Galactic Power which are typically used for general best mods, with Territory Wars being used for PVP. Alternatively GAC data can also be used for PVP, but requires storing a lot more data to analyze rather than calling a single endpoint. Once you have all the guild ids you would just follow the process of getting each player id in each guild and then running them all in `/player` endpoint. You can then store whatever information you would like about the mods so you can access it with your applications.
