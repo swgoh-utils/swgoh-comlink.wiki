@@ -19,6 +19,8 @@ See the [wiki homepage](https://github.com/swgoh-utils/swgoh-comlink/wiki) to le
    - [/guild](Getting-Started#guild)
    - [/getGuilds](Getting-Started#getGuilds)
    - [/getEvents](Getting-Started#getEvents)
+   - [/getLeaderboard](Getting-Started#getLeaderboard)
+   - [/getGuildLeaderboard](Getting-Started#getGuildLeaderboard)
 5. [Testing](Getting-Started#testing)
    - [Postman](Getting-Started#Postman)
 
@@ -142,10 +144,10 @@ Detailed information about the returned data, examples of using it, and ways to 
 
 ##### Parameters
 **`payload`** *Object* | Optional\
-The object containing request information. Contains clientSpecs.
+The object containing request information. Contains _clientSpecs_.
 
 **`payload.clientSpecs`** *Object* | Optional\
-The object containing client specifications to return the metadata for. Contains: platform, bundleId, externalVersion, internalVersion, region.
+The object containing client specifications to return the metadata for. Contains: _platform_, _bundleId_, _externalVersion_, _internalVersion_, _region_.
 
 **`payload.clientSpecs.platform`** *String* | Optional\
 The device platform.
@@ -189,7 +191,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ##### Parameters
 **`payload`** *Object*\
-The object containing request information. Contains id.
+The object containing request information. Contains _id_.
 
 **`payload.id`** *String*\
 The localization version being requested. The latest localization version will always be found in the metadata endpoint in the key "latestLocalizationBundleVersion".
@@ -219,10 +221,10 @@ Indicates if the data should be returned using the enum values instead of assign
 ##### Parameters
 
 **`payload`** *Object*\
-The object containing request information. Contains version, includePveUnits and requestSegment.
+The object containing request information. Contains _version_, _includePveUnits_ and _requestSegment_.
 
 **`payload.version`** *String*\
-The game data version being requested. The latest game version will always be found in the metadata endpoint in the key "latestGamedataVersion".
+The game data version being requested. The latest game version will always be found in the `/metadata` endpoint in the key _"latestGamedataVersion"_.
 
 **`payload.includePveUnits`** *Boolean*\
 Specifies whether you want the game data to include NPC unit information. Currently this option only affects the NPC information found within the *units* object.
@@ -258,7 +260,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ##### Parameters
 **`payload`** *Object*\
-The object containing request information. Contains allyCode and/or playerId.
+The object containing request information. Contains _allyCode_ and/or _playerId_.
 
 **`payload.allyCode`** *String*\
 The ally code of the player you want the profile of.
@@ -287,7 +289,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ##### Parameters
 **`payload`** *Object*\
-The object containing request information. Contains allyCode and/or playerId.
+The object containing request information. Contains _allyCode_ and/or _playerId_.
 
 **`payload.allyCode`** *String*\
 The ally code of the player you want the profile of.
@@ -316,7 +318,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ##### Parameters
 **`payload`** *Object*\
-The object containing request information. Contains guildId and includeRecentGuildActivityInfo.
+The object containing request information. Contains _guildId_ and _includeRecentGuildActivityInfo_.
 
 **`payload.guildId`** *String*\
 The guild id you want the profile of.
@@ -346,7 +348,7 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ##### Parameters
 **`payload`** *Object*\
-The object containing request information. The properties this object will use will change depending upon which search method you choose. It will allows contain filterType, startIndex, and count. For searches by name it will contain name, for searches by criteria it will also contain searchCriteria.
+The object containing request information. The properties this object will use will change depending upon which search method you choose. It will always contain _filterType_, _startIndex_, and count. For searches by name it will contain _name_, for searches by criteria it will also contain _searchCriteria_.
 
 **`payload.filterType`** *Number*\
 The type of search you want to perform.
@@ -363,7 +365,7 @@ Indicates up-to how many guild results to return. Default is 10, max is 10,000.
 The guild name or a portion of the guild name to search for. Searches are not case sensitive.
 
 **`payload.searchCriteria`** *Object* | Required for searches\
-The object containing the criteria information to search for. Contains the properties minMemberCount, maxMemberCount, includeInviteOnly, minGuildGalacticPower, maxGuildGalacticPower, and recentTbParticipatedIn.
+The object containing the criteria information to search for. Contains the properties _minMemberCount_, _maxMemberCount_, _includeInviteOnly_, _minGuildGalacticPower_, _maxGuildGalacticPower_, and _recentTbParticipatedIn_.
 
 **`payload.searchCriteria.minMemberCount`** *Number* | Optional\
 The minimum number of members already in the guild. Default is 1.
@@ -414,6 +416,71 @@ Indicates if the data should be returned using the enum values instead of assign
 ##### Request Body Example
 ```json
 {
+  "enums": false
+}
+```
+</details>
+
+### /getLeaderboard
+<details><summary>Returns the specified player leaderboard. Currently only returns GAC global top 50 leaderboard by league and division and GAC bracket leaderboards. The GAC bracket leaderboards are only available while the event is going.</summary>
+
+**Request Method:** POST
+
+##### Parameters
+**`payload`** *Object*\
+The object containing request information. The properties this object will use will change depending upon which search method you choose. It will always contain _leaderboardType_. For GAC Bracket leaderboards it will contain _eventInstanceId_ and _groupId_, for GAC league leaderboards it will also contain _league_ and _division_.
+
+**`payload.leaderboardType`** *Number*\
+The type of leaderboard you want to get.
+>`4` = GAC bracket leaderboards  _NOTE: Only available during GAC_\
+>`6` = GAC top 50 league and division leaderboards
+
+**`payload.eventInstanceId`** *String* | Required for bracket\
+Specifies the GAC season you want to get. Consists of the event _"id"_ and _"instance"_ id which can be found in `/getEvents` endpoint. Only the current GAC can be returned. 
+>Example = CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36:O1676412000000\
+>Event Id = CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36\
+>Instance Id = O1676412000000
+
+**`payload.groupId`** *String* | Required for bracket\
+Specifies the bracket group to get. Consists of the eventInstanceId above along with the league name and bracket number separated by :.
+>Example = CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36:O1676412000000:KYBER:100
+
+**`payload.league`** *Number* | Required for GAC top 50\
+The league id you are trying to get.
+>`20` = Carbonite\
+>`40` = Bronzium\
+>`60` = Chromium\
+>`80` = Aurodium\
+>`100` = Kyber
+
+**`payload.division`** *Number* | Required for GAC top 50\
+The division id you are trying to get.
+>`5` = Division 5\
+>`10` = Division 4\
+>`15` = Division 3\
+>`20` = Division 2\
+>`25` = Division 1
+  
+**`enums`** *Boolean*\
+Indicates if the data should be returned using the enum values instead of assigned integers.
+
+##### Request Body Example
+```json
+{ 
+  "payload": {
+    "leaderboardType": 4,
+    "eventInstanceId": "CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36:O1676412000000",
+    "groupId": "CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36:O1676412000000:KYBER:100"
+  },
+  "enums": false
+}
+
+{ 
+  "payload": {
+    "leaderboardType": 6,
+    "league": 100,
+    "division": 25
+  },
   "enums": false
 }
 ```
