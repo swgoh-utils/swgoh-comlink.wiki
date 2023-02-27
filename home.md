@@ -21,6 +21,7 @@ If your project requires any of the game assets, [SWGoH Asset Extractor](https:/
 If you are trying to create a project using Google Sheets you will need to create work-arounds for [Google Sheets limitations](https://developers.google.com/apps-script/guides/services/quotas):
 - `urlFetch()` has a 50MB size limit which will make you unable to use the `/data` and `/localization` endpoints
 - `Utilities.unzip()` has a 100 MB file size limit for the unzipped data which means there is no way to get `/localization` data
+
 There are two ways to get around this:
 1. Create a way to alter/format the data before returning the response to `urlFetch()` so it stays within limits.
 2. Separate each `/data` collection and remove unused code to keep file sizes down and separate each language in the `/localization` endpoint. [Gamedata](https://github.com/swgoh-utils/gamedata) is a repo where you can already get these separated files for your projects.
