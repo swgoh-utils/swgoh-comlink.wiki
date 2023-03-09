@@ -62,6 +62,7 @@ The returned data will look similar to this:
 **`inventory`**: Currently not returned.\
 **`progress`**: Currently not returned.\
 **`nextChallengesRefresh`**: The guild reset time for Guild Activities.\
+**_NOTE:_** Any field marked as currently not returned means that the data within them can only be returned if the account requesting that information is within the guild. Comlink has now way of signing in to a specific account and therefore can only grab the globally available guild data and not any guild member only information.
 
 ### Member data
 The returned data will look similar to this:
