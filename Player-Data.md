@@ -152,6 +152,8 @@ To further expand skills, either during getting them from `units` or after you h
 | 13 | PVEEVENTOMICRON |  |
 | 14 | TERRITORYTOURNAMENT3OMICRON | Grand Arena 3v3 Only |
 | 15 | TERRITORYTOURNAMENT5OMICRON | Grand Arena 5v5 Only |
+| 16 | GALACTICCHALLENGE3OMICRON" | Galactic Challenges 3v3 |
+| 17 | GALACTICCHALLENGE5OMICRON" | Galactic Challenges 5v5 |
 
 For adjusting mods you can either use your own array to check the value in each position for each mod **_definitionId_** found within **_equippedStatMod_** or you can match the **_definitionId_** to the **_id_** in `statMod`. You can then add set, slot, and pips(rarity or dots) directly to the mod information.
 
