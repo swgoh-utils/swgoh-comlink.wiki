@@ -85,7 +85,7 @@ _IMPORTANT:_ All values in the **_nameKey_** and **_descKey_** keys require usin
 
 The most commonly used unit properties from rosterUnit are:
 
-- **`skill`**: contains the _"id"_ and _"tier"_ for each skill. A skill must be upgraded at least once in order for it to show up in this list.
+- **`skill`**: contains the _"id"_ and _"tier"_ for each skill. A skill must be upgraded at least once in order for it to show up in this list. You will need to add + 2 to the tier value of each skill to get the actual in-game tier.
 - **`equipment`**: contains the _"id"_ and _"slot"_ for all gear equipped at the units current gear level.
 - **`equippedStatMod`**: an array containing detailed information on all equipped mods
 - **`purchasedAbilityId`**: contains the ability ids for special unit abilities that require special resources to unlock such as ultimate abilities.
