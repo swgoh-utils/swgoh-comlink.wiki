@@ -610,7 +610,7 @@ Used for defining requirements for things in the game such as territory unlocks 
 >**Referenced in:**\
 >&nbsp;&nbsp;`material` => _lookupMission_\
 >&nbsp;&nbsp;`campaign` => _conditionEntryCostOverride_\
->&nbsp;&nbsp;`campaign` => _conditionalRewardsPreview_
+>&nbsp;&nbsp;`campaign` => _conditionalRewardsPreview_\
 >**Reference ID:** _additionalActivationRequirementId_\
 >**Referenced in:** `unitGuideDefinition`
 
