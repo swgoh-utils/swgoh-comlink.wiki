@@ -9,6 +9,7 @@
 - [Why does it force me to upgrade my client?](#Q-Why-does-it-force-me-to-upgrade-my-client)
 - [Why does my roster not include GP or stats for each unit?](#q-why-does-my-roster-not-include-gp-or-stats-for-each-unit)
 - [Why is the guild data only showing player ids?](#Q-Why-is-the-guild-data-only-showing-player-ids)
+- [Can the guild endpoint show me all guild event results or details?](#q-can-the-guild-endpoint-show-me-all-guild-event-results-or-details)
 - [Can Comlink give me best mod recommendations?](#q-can-comlink-give-me-best-mod-recommendations)
 
 ## Questions
@@ -47,6 +48,9 @@
 
 #### Q: Why is the guild data only showing player ids?
 **A:** You must set the property "includeRecentGuildActivityInfo" to true in the request body. See [Guild Data](Guild-Data) for more details.
+
+#### Q: Can the guild endpoint show me all guild event results or details?
+**A:** No. The guild endpoint currently only shows you every detail about a guild that you can see in-game when doing a Guild Search. All event information shown is for the most recent successfully completed event within the last 60 days that had an exact or higher outcome. This means that each raid shown will be the previously completed one and will include damage down by each member. For Territory Wars this will only show the last 8 that were participated in that fall within the 60 day limit and _**will not**_ include any breakdown of member performance. For Territory Battles it will only show the stars achieved. All other guild information about events is locked behind user authorization to an account that is within the guild which Comlink does not do.
 
 #### Q: Can Comlink give me best mod recommendations?
 **A:** There is no endpoint that can give you best mod recommendations, but you can build it yourself with data collected from Comlink.
