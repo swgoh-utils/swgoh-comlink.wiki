@@ -39,7 +39,7 @@ The returned data will look similar to this:
   "name": "Kidori",
   "level": 85,
   "allyCode": "596966614",
-  "PlayerId": "xW1z7pRBS4q-aTs1uQjGys",
+  "playerId": "xW1z7pRBS4q-aTs1uQjGys",
   "guildId": "PdxGl_0-Tjec_h_qE5o9jA",
   "guildName": "Galactic Kn??ghts",
   "guildLogoBackground": "",
