@@ -15,7 +15,7 @@ To retrieve player data from the api you will need to use the `/player` endpoint
 {
   "payload":{
         "allyCode": 596966614,
-        "playerId": "PLAYER_ID" //Can use allyCode or playerId
+        "playerId": "PLAYER_ID" //OPTIONAL: Can use allyCode or playerId
   },
   "enums": false
 }
