@@ -500,24 +500,26 @@ An array of objects containing the properties needed for the request. The proper
 
 **`payload.leaderboardId.leaderboardType`** *Number*\
 The leaderboard id you want to get.
->`0` = Total Raid Points\
->`2` = Specific Raid Points\
+>`0` = Total Raid Points _NOTE: Adds up all raids_\
+>`2` = Raid Points (LEGACY)_NOTE: This uses the old way to calculate leaderboard and returns incorrect data now_\
 >`3` = Galactic Power\
 >`4` = Territory Battle _NOTE: Based on stars_\
->`5` = Territory Wars _NOTE: Accumulation of defeated GP_
+>`5` = Territory Wars _NOTE: Accumulation of defeated GP_\
+>`6` = Spcific Raid Points
 
 **`payload.leaderboardId.monthOffset`** *Number* | Optional\
 Used to indicate getting the current month or previous month data.
 >`0` = Current month data\
 >`1` = Previous month data
 
-**`payload.leaderboardId.defId`** *String* | Required for leaderboardType 2, 4, 5\
+**`payload.leaderboardId.defId`** *String* | Required for leaderboardType 2, 4, 5, 6\
 Indicates the specific event you want the leaderboard data for.
->Raids (2)\
+>Raids - Legacy (2)\
 >`sith_raid` = Sith Triumverate\
 >`rancor` = The Pit\
 >`aat` = Tank Takedown\
->`rancor_challenge` = The Pit: Challenge Tier\
+>`kraytdragon` = Krayt Dragon Hunt\
+>`speederbike` = Speeder Bike Pursuit\
 >Territory Battles (4)\
 >`t01D` = Rebel Assault\
 >`t02D` = Imperial Retaliation\
@@ -525,7 +527,16 @@ Indicates the specific event you want the leaderboard data for.
 >`t04D` = Republic Offensive\
 >`t05D` = Rise of the Empire\
 >Territory Wars (5)\
->`TERRITORY_WAR_LEADERBOARD` = Territory War
+>`TERRITORY_WAR_LEADERBOARD` = Territory War\
+>Raids (6)\
+>`GUILD:RAIDS:NORMAL_DIFF:RANCOR:DIFF06` = The Pit\
+>`GUILD:RAIDS:NORMAL_DIFF:RANCOR:HEROIC80` = Heroic Pit\
+>`GUILD:RAIDS:NORMAL_DIFF:AAT:DIFF06` = Tank Takedown\
+>`GUILD:RAIDS:NORMAL_DIFF:AAT:HEROIC85` = Heroic Tank Takedown\
+>`GUILD:RAIDS:NORMAL_DIFF:SITH_RAID:DIFF06` = Sith Triumverate\
+>`GUILD:RAIDS:NORMAL_DIFF:SITH_RAID:HEROIC85` = Heroic Sith Triumverate\
+>`GUILD:RAIDS:NORMAL_DIFF:KRAYTDRAGON:DIFF01` = Krayt Dragon Hunt\
+>`GUILD:RAIDS:NORMAL_DIFF:ROTJ:SPEEDERBIKE` = Speeder Bike Pursuit\
 
 **`payload.count`** *Number* | Optional\
 Indicates up-to how many guild results to return. Default is 200, max is 200.
