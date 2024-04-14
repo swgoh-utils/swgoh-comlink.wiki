@@ -161,7 +161,7 @@ For adjusting mods you can either use your own array to check the value in each 
 - `statMod`: Return **_slot_**, **_setId_**, and **_rarity_**
 - Array: The first number in **_definitionId_** is the set id, the second number is the rarity (pips) and the third number is the slot with the value -1. You will need to add 1 to the slot if you want it to match how statMod returns the value otherwise you can use the following.\
   **set** = {1:"Health", 2:"Offense", 3:"Defense", 4:"Speed", 5:"Critical Chance", 6:"Critical Damage", 7:"Potency", 8:"Tenacity"};\
-  **slot** = {2:"Square", 3:"Arrow", 4:"Diamond", 5:"Triangle", 6:"Circle", 7:"Plus/Cross"};
+  **slot** = {1:"Square", 2:"Arrow", 3:"Diamond", 4:"Triangle", 5:"Circle", 6:"Plus/Cross"};
 
 ### Grand Arena details
 
