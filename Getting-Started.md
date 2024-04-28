@@ -422,7 +422,10 @@ Indicates if the data should be returned using the enum values instead of assign
 </details>
 
 ### /getLeaderboard
-<details><summary>Returns the specified player leaderboard. Currently only returns GAC global top 50 leaderboard by league and division and GAC bracket leaderboards. The GAC bracket leaderboards are only available while the event is going.</summary>
+<details><summary>Returns the specified player leaderboard. Currently only returns the following two leaderboards\
+1. GAC global top 50 leaderboard by league and division
+2. GAC bracket leaderboards
+_Note: The GAC bracket leaderboards are only available while the event is going. The brackets will load over time and not always in sequential order. It is best to repeat searching through each league until you are certain you have the last bracket number._</summary>
 
 **Request Method:** POST
 
@@ -436,13 +439,13 @@ The type of leaderboard you want to get.
 >`6` = GAC top 50 league and division leaderboards
 
 **`payload.eventInstanceId`** *String* | Required for bracket\
-Specifies the GAC season you want to get. Consists of the event _"id"_ and _"instance"_ id which can be found in `/getEvents` endpoint. Only the current GAC can be returned. 
+Specifies the GAC season you want to get. Consists of the event _"id"_ and _"instance"_ id which can be found in `/getEvents` endpoint from the gac event data with a type = 10.
 >Example = CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36:O1676412000000\
 >Event Id = CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36\
 >Instance Id = O1676412000000
 
 **`payload.groupId`** *String* | Required for bracket\
-Specifies the bracket group to get. Consists of the eventInstanceId above along with the league name and bracket number separated by :.
+Specifies the bracket group to get. Consists of the eventInstanceId above along with the league name and bracket number separated by :. Brackets start at 0 and go up from there.
 >Example = CHAMPIONSHIPS_GRAND_ARENA_GA2_EVENT_SEASON_36:O1676412000000:KYBER:100
 
 **`payload.league`** *Number* | Required for GAC top 50\
