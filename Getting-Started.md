@@ -422,9 +422,11 @@ Indicates if the data should be returned using the enum values instead of assign
 </details>
 
 ### /getLeaderboard
-<details><summary>Returns the specified player leaderboard. Currently only returns the following two leaderboards\
+<details><summary>Returns the specified player leaderboard. Currently only returns the following two leaderboards:
+
 1. GAC global top 50 leaderboard by league and division
 2. GAC bracket leaderboards
+
 _Note: The GAC bracket leaderboards are only available while the event is going. The brackets will load over time and not always in sequential order. It is best to repeat searching through each league until you are certain you have the last bracket number._</summary>
 
 **Request Method:** POST
