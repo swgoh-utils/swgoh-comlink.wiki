@@ -82,7 +82,7 @@ If you do not want to use Docker to create your own applications and would like 
 [SWGOH Stats](https://github.com/swgoh-utils/deploy-swgoh-stats)
 
 ### Using the binary
-You could also run the api on your local machine from Terminal or Command Line using the executable file. To do this you would download the [release version](https://github.com/swgoh-utils/swgoh-comlink/releases) for your system and run the program from the command line/terminal setting the name environment variable. This can be done in the following ways:\
+You could also run the api on your local machine from Terminal or Command Line using the executable file. To do this you would download the [release version](https://github.com/swgoh-utils/swgoh-comlink/releases) for your system and run the program from the command line/terminal setting the name environment variable. This can be done in the following ways:
 ```sh
 1. file path/swgoh-comlink-version.exe -n "Your app name"
 2. file path/swgoh-comlink-version.exe -name "Your app name"
