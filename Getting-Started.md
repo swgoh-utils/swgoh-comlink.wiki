@@ -5,6 +5,7 @@ See the [wiki homepage](https://github.com/swgoh-utils/swgoh-comlink/wiki) to le
    - [Environment Variables](Getting-Started#environment-variables)
    - [Deploying with Docker](Getting-Started#deploying-with-docker)
    - [Deploying with GitHub](Getting-Started#deploying-with-github-to-heroku)
+   - [Using the binary executeable](Getting-Started#using-the-binary)
 2. [HMAC Signing](Getting-Started#hmac-signing)
 3. [Documentation](Getting-Started#documentation)
    - [Built in Documentation](Getting-Started#built-in-documentation)
@@ -79,6 +80,26 @@ If you are going to be running other services from the swgoh-utils projects and 
 If you do not want to use Docker to create your own applications and would like to just instantly host the service as is on a hosting service you can use the following repos to help you quickly add it and get started.\
 [SWGOH Comlink](https://github.com/swgoh-utils/deploy-swgoh-comlink)\
 [SWGOH Stats](https://github.com/swgoh-utils/deploy-swgoh-stats)
+
+### Using the binary
+You could also run the api on your local machine from Terminal or Command Line using the executable file. To do this you would download the [release version](https://github.com/swgoh-utils/swgoh-comlink/releases) for your system and run the program from the command line/terminal setting the name environment variable. This can be done in the following ways:\
+```sh
+1. file path/swgoh-comlink-version.exe -n "Your app name"
+2. file path/swgoh-comlink-version.exe -name "Your app name"
+3.
+SET APP_NAME="Your app name" (windows)
+or
+EXPORT APP_NAME="Your app name" (mac)
+file path/swgoh-comlink-version.exe
+```
+To set other environment variables you would use the SET or EXPORT keywords:
+```sh
+SET ACCESS_KEY="your-key"
+SET SECRET_KEY="your-key"
+or
+EXPORT ACCESS_KEY=your-key
+EXPORT SECRET_KEY=your-key
+```
 
 <br />
 
