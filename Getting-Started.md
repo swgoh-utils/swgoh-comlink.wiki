@@ -113,7 +113,7 @@ also have a copy of these values to use to sign and send messages.
 
 The implementation used here is similar to AWS4, but simplified the request
 header must include the Authorization header in the format of:
-`HMAC-SHA256 Credential=<secret key goes here>,Signature=<message signature goes here>`
+`HMAC-SHA256 Credential=<access key goes here>,Signature=<message signature goes here>`
 
 The X-Date header must include the timestamp for when the message was generated
 in unix epoch time format.
