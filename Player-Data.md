@@ -99,7 +99,7 @@ The most commonly used unit properties from rosterUnit are:
 
 The roster data can be expanded to include the following details:
 
-- **combatType**: indicates if the unit is a character or a ship
+- **combatType**: indicates if the unit is a character or a ship. This value is an enum with 1 being for Character and 2 being for Ship
 - **isGalacticLegend**: indicates if the unit is a Galactic Legend
 - **baseId**: another main identifier for the unit
 - **name**: the in-game name of the unit
