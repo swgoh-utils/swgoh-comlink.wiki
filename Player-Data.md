@@ -94,7 +94,7 @@ The most commonly used unit properties from rosterUnit are:
 - **`definitionId`**: the main identifier for the unit.
 - **`currentRarity`**: current unit rarity.
 - **`currentLevel`**: current unit level.
-- **`currentTier`**: indicates the current gear level of the unit.
+- **`currentTier`**: indicates the current gear level of the unit. This value is an enum and you can -2 from it to get the actual Relic Level.
 - **`relic.currentTier`** : indicates the current relic level of the unit.
 
 The roster data can be expanded to include the following details:
