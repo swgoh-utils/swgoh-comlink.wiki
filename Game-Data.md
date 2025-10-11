@@ -9,7 +9,7 @@ To retrieve game data from the api you will need to use the `/data` endpoint. If
  "payload": {
     "version": "0.28.6:benKkOetTsaMZVWKY4E-LA",
     "includePveUnits": true,
-    "requestSegment": 0
+    "requestSegment": 0 //or "items": "-1" 
  },
  "enums": false
 }
@@ -18,7 +18,7 @@ To retrieve game data from the api you will need to use the `/data` endpoint. If
 Specifies whether you want the game data to include NPC unit information. Currently this option only affects the NPC information found within the units object and will reduce the file size of it by 30+ MB.
 
 **`requestSegment`**\
-Used to indicate if you want all of the data at once or to request it in pieces. When requesting it in pieces each segment will still return all available objects, but only specific ones will have the data in them. You can find a list of the specific objects that get returned with data in them below for each value.
+Used to indicate if you want all of the data at once or to request it in pieces. When requesting it in pieces each segment will still return all available objects, but only specific ones will have the data in them. You can find a list of the specific objects that get returned with data in them below for each value. Size estimates are from 2023.
 >`0` = All data, 200+ MB\
 >`1` = Partial data, about 50 MB\
 >`2` = Partial data, about 50 MB\
@@ -124,6 +124,124 @@ This request will return data for the following objects:</summary>
 <li><a href="#recommendedSquad">recommendedSquad</a></li>
 <li><a href="#territoryTournamentDailyRewardTable">territoryTournamentDailyRewardTable</a></li>
 <li><a href="#unitGuideLayout">unitGuideLayout</a></li>
+</ul>
+</details>
+
+**`items`**\
+This parameter can be used in place of requestSegment to indicate the exact collection(s) to include in the response. It is a binary mask corresponding to each collection in the response, and whether it should be populated or not. Like requestSegment all collection names will be returned, but only the indicated ones will have data in them. Below is a list of all available collections and the value associated to them. The sum of all requested collections is used as the value to include in the payload.
+
+<details>
+<summary>Available collections (<a href="#itemsList">Click here for copyable object</a>):</summary>
+<ul>
+<li>Everything | -1</li>
+<li><a href="#category">category</a> | 1</li>
+<li><a href="#unlockAnnouncementDefinition">unlockAnnouncementDefinition</a> | 2</li>
+<li><a href="#skill">skill</a> | 4</li>
+<li><a href="#equipment">equipment</a> | 8</li>
+<li><a href="#effect">effect</a> | 16</li>
+<li>tables | 32
+<ul>
+ <li><a href="#xpTable">xpTable</a></li>
+ <li><a href="#table">table</a></li>
+</ul>
+</li>
+<li><a href="#battleEnvironments">battleEnvironments</a> | 64</li>
+<li><a href="#eventSampling">eventSampling</a> | 128</li>
+<li><a href="#targetingSet">targetingSet</a> | 256</li>
+<li><a href="#requirement">requirement</a> | 512</li>
+<li><a href="#powerUpBundle">powerUpBundle</a> | 1024</li>
+<li><a href="#guildBanner">guildBanner</a> | 2048</li>
+<li><a href="#battleTargetingRule">battleTargetingRule</a> | 4096</li>
+<li><a href="#persistentVfx">persistentVfx</a> | 8192</li>
+<li><a href="#material">material</a> | 16384</li>
+<li><a href="#playerTitle">playerTitle</a> | 32768</li>
+<li><a href="#playerPortrait">playerPortrait</a> | 65536</li>
+<li><a href="#timeZoneChangeConfig">timeZoneChangeConfig</a> | 131072</li>
+<li><a href="#environmentCollection">environmentCollection</a> | 262144</li>
+<li><a href="#effectIconPriority">effectIconPriority</a> | 524288</li>
+<li><a href="#socialStatus">socialStatus</a> | 1048576</li>
+<li><a href="#ability">ability</a> | 2097152</li>
+<li><a href="#statProgression">statProgression</a> | 4194304</li>
+<li>challengeDefintions | 8388608
+<ul>
+ <li><a href="#challenge">challenge</a></li>
+ <li><a href="#challengeStyle">challengeStyle</a></li>
+</ul>
+</li>
+<li><a href="#warDefinition">warDefinition</a> | 16777216</li>
+<li>statModDefintions | 33554432
+<ul>
+ <li><a href="#statModSet">statModSet</a></li>
+ <li><a href="#statMod">statMod</a></li>
+</ul>
+</li>
+<li><a href="#recipe">recipe</a> | 67108864</li>
+<li><a href="#modRecommendation">modRecommendation</a> | 134217728</li>
+<li><a href="#scavengerConversionSet">scavengerConversionSet</a> | 268435456</li>
+<li>guildDefinitions | 536870912
+<ul>
+ <li><a href="#raidConfig">raidConfig</a></li>
+ <li><a href="#guildRaid">guildRaid</a></li>
+ <li><a href="#guildExchangeItem">guildExchangeItem</a></li>
+ <li><a href="#territoryBattleDefinition">territoryBattleDefinition</a></li>
+ <li><a href="#territoryWarDefinition">territoryWarDefinition</a></li>
+ <li><a href="#starterGuild">starterGuild</a></li>
+ <li><a href="#territoryTournamentDefinition">territoryTournamentDefinition</a></li>
+ <li><a href="#seasonDefinition">seasonDefinition</a></li>
+ <li><a href="#seasonLeagueDefinition">seasonLeagueDefinition</a></li>
+ <li><a href="#seasonDivisionDefinition">seasonDivisionDefinition</a></li>
+ <li><a href="#seasonRewardTable">seasonRewardTable</a></li>
+ <li><a href="#territoryTournamentLeagueDefinition">territoryTournamentLeagueDefinition</a></li>
+ <li><a href="#territoryTournamentDivisionDefinition">territoryTournamentDivisionDefinition</a></li>
+ <li><a href="#savedSquadConfig">savedSquadConfig</a></li>
+ <li><a href="#guildRaidGlobalConfig">guildRaidGlobalConfig</a></li>
+</ul>
+</li>
+<li>mysteryDefinitions | 1073741824
+<ul>
+ <li><a href="#mysteryBox">mysteryBox</a></li>
+ <li><a href="#mysteryStatMod">mysteryStatMod</a></li>
+</ul>
+</li>
+<li><a href="#cooldown">cooldown</a> | 2147483648</li>
+<li><a href="#dailyActionCap">dailyActionCap</a> | 4294967296</li>
+<li><a href="#energyReward">energyReward</a> | 8589934592</li>
+<li><a href="#unitGuideDefinition">unitGuideDefinition</a> | 17179869184</li>
+<li>galacticBundleDefinitions | 34359738368
+<ul>
+ <li><a href="#galacticBundle">galacticBundle</a></li>
+ <li><a href="#linkedStoreItem">linkedStoreItem</a></li>
+</ul>
+</li>
+<li><a href="#relicTierDefinition">relicTierDefinition</a> | 68719476736</li>
+<li><a href="#units">units</a> | 137438953472</li>
+<li><a href="#campaign">campaign</a> | 274877906944</li>
+<li>conquest | 549755813888
+<ul>
+ <li><a href="#conquestDefinition">conquestDefinition</a></li>
+ <li><a href="#conquestMission">conquestMission</a></li>
+ <li><a href="#artifactDefinition">artifactDefinition</a></li>
+ <li><a href="#consumableDefinition">consumableDefinition</a></li>
+ <li><a href="#consumableType">consumableType</a></li>
+ <li><a href="#artifactTierDefinition">artifactTierDefinition</a></li>
+ <li><a href="#consumableTierDefinition">consumableTierDefinition</a></li>
+</ul>
+</li>
+<li><a href="#recommendedSquad">recommendedSquad</a> | 2199023255552</li>
+<li><a href="#unitGuideLayout">unitGuideLayout</a> | 4398046511104</li>
+<li><a href="#dailyLoginRewardDefinition">dailyLoginRewardDefinition</a> | 8796093022208</li>
+<li><a href="#calendarCategoryDefinition">calendarCategoryDefinition</a> | 17592186044416</li>
+<li><a href="#territoryTournamentDailyRewardTable">territoryTournamentDailyRewardTable</a> | 35184372088832</li>
+<li>datacrons | 70368744177664
+<ul>
+ <li><a href="#datacronSet">datacronSet</a></li>
+ <li><a href="#datacronTemplate">datacronTemplate</a></li>
+ <li><a href="#datacronAffixTemplateSet">datacronAffixTemplateSet</a></li>
+ <li><a href="#datacronHelpEntry">datacronHelpEntry</a></li>
+</ul>
+</li>
+<li><a href="#displayableEnemy">displayableEnemy</a> | 140737488355328</li>
+<li><a href="#episodeDefinitions">episodeDefinitions</a> | 281474976710656</li>
 </ul>
 </details>
 
@@ -853,3 +971,86 @@ Used for getting experience tables for leveling up mods and units. Also contains
 >**Referenced in:** `units`\
 >**Reference ID:** _levelTableId_\
 >**Referenced in:** `statMod`
+
+### Items List
+```json
+{
+    "all": "-1",
+    "category": "1",
+    "unlockAnnouncementDefinition": "2",
+    "skill": "4",
+    "equipment": "8",
+    "effect": "16",
+    "xpTable": "32",
+    "table": "32",
+    "battleEnvironments": "64",
+    "eventSampling": "128",
+    "targetingSet": "256",
+    "requirement": "512",
+    "powerUpBundle": "1024",
+    "guildBanner": "2048",
+    "battleTargetingRule": "4096",
+    "persistentVfx": "8192",
+    "material": "16384",
+    "playerTitle": "32768",
+    "playerPortrait": "65536",
+    "timeZoneChangeConfig": "131072",
+    "environmentCollection": "262144",
+    "effectIconPriority": "524288",
+    "socialStatus": "1048576",
+    "ability": "2097152",
+    "statProgression": "4194304",
+    "challenge": "8388608",
+    "challengeStyle": "8388608",
+    "warDefinition": "16777216",
+    "statModSet": "33554432",
+    "statMod": "33554432",
+    "recipe": "67108864",
+    "modRecommendation": "134217728",
+    "scavengerConversionSet": "268435456",
+    "raidConfig": "536870912",
+    "guildRaid": "536870912",
+    "guildExchangeItem": "536870912",
+    "territoryBattleDefinition": "536870912",
+    "territoryWarDefinition": "536870912",
+    "starterGuild": "536870912",
+    "territoryTournamentDefinition": "536870912",
+    "seasonDefinition": "536870912",
+    "seasonLeagueDefinition": "536870912",
+    "seasonDivisionDefinition": "536870912",
+    "seasonRewardTable": "536870912",
+    "territoryTournamentLeagueDefinition": "536870912",
+    "territoryTournamentDivisionDefinition": "536870912",
+    "savedSquadConfig": "536870912",
+    "guildRaidGlobalConfig": "536870912",
+    "mysteryBox": "1073741824",
+    "mysteryStatMod": "1073741824",
+    "cooldown": "2147483648",
+    "dailyActionCap": "4294967296",
+    "energyReward": "8589934592",
+    "unitGuideDefinition": "17179869184",
+    "galacticBundle": "34359738368",
+    "linkedStoreItem": "34359738368",
+    "relicTierDefinition": "68719476736",
+    "units": "137438953472",
+    "campaign": "274877906944",
+    "conquestDefinition": "549755813888",
+    "conquestMission": "549755813888",
+    "artifactDefinition": "549755813888",
+    "consumableDefinition": "549755813888",
+    "consumableType": "549755813888",
+    "artifactTierDefinition": "549755813888",
+    "consumableTierDefinition": "549755813888",
+    "recommendedSquad": "2199023255552",
+    "unitGuideLayout": "4398046511104",
+    "dailyLoginRewardDefinition": "8796093022208",
+    "calendarCategoryDefinition": "17592186044416",
+    "territoryTournamentDailyRewardTable": "35184372088832",
+    "datacronSet": "70368744177664",
+    "datacronTemplate": "70368744177664",
+    "datacronAffixTemplateSet": "70368744177664",
+    "datacronHelpEntry": "70368744177664",
+    "displayableEnemy": "140737488355328",
+    "episodeDefinitions": "281474976710656"
+}
+```
