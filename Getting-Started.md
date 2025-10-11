@@ -215,7 +215,21 @@ Indicates if the data should be returned using the enum values instead of assign
 The object containing request information. Contains _id_.
 
 **`payload.id`** *String*\
-The localization version being requested. The latest localization version will always be found in the metadata endpoint in the key "latestLocalizationBundleVersion".
+The localization version being requested. The latest localization version will always be found in the metadata endpoint in the key "latestLocalizationBundleVersion". Appending ":" along with the language locale will return just the localization for that language resulting in a much smaller file size. Available locale options:
+>CHS_CN = 中文(简体) //Chinese Simplified\
+>CHT_CN = 中國傳統的 //Chinese Traditional\
+>FRE_FR = Français  //French\
+>GER_DE = Deutsch //German\
+>IND_ID = Indonesia //Indonesian\
+>ITA_IT = Italiano //Italian\
+>JPN_JP = 日本語 //Japanese\
+>KOR_KR = 한국인 //Korean\
+>POR_BR = Português (Brasil) //Potrugese (Brazil)\
+>RUS_RU = Русский //Russian\
+>SPA_XM = Español  //Spanish\
+>THA_TH = แบบไทย //Thai\
+>TUR_TR = Türkçe //Turkish\
+>ENG_US = English
 
 **`unzip`** *Boolean*\
 Indicates if you want the data should be returned as a zipped file.
@@ -227,7 +241,7 @@ Indicates if the data should be returned using the enum values instead of assign
 ```json
 {
   "payload": {
-    "id": "AfjAusw7RraFX011_Kwi2Q"
+    "id": "AfjAusw7RraFX011_Kwi2Q:ENG_US"
   },
   "unzip": true
 }
