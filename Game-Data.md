@@ -228,6 +228,7 @@ This parameter can be used in place of requestSegment to indicate the exact coll
 </ul>
 </li>
 <li><a href="#recommendedSquad">recommendedSquad</a> | 2199023255552</li>
+<li><a href="#abilityDecisionTrees">abilityDecisionTrees</a> | 1099511627776</li>
 <li><a href="#unitGuideLayout">unitGuideLayout</a> | 4398046511104</li>
 <li><a href="#dailyLoginRewardDefinition">dailyLoginRewardDefinition</a> | 8796093022208</li>
 <li><a href="#calendarCategoryDefinition">calendarCategoryDefinition</a> | 17592186044416</li>
@@ -1041,6 +1042,7 @@ Used for getting experience tables for leveling up mods and units. Also contains
     "consumableType": "549755813888",
     "artifactTierDefinition": "549755813888",
     "consumableTierDefinition": "549755813888",
+    "abilityDecisionTrees": "1099511627776",
     "recommendedSquad": "2199023255552",
     "unitGuideLayout": "4398046511104",
     "dailyLoginRewardDefinition": "8796093022208",
