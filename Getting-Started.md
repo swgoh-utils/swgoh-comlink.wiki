@@ -258,6 +258,9 @@ Used to indicate if you want all of the data at once or to request it in pieces.
 >`3` = Partial data C, 80+ MB, 50+ MB with includePveUnits: false\
 >`4` = Partial data D, 25+ MB
 
+**`payload.items`** *String*\
+Used to indicate specific collections you want. For detailed information on the returned data see the [Game Data](Game-Data) page.
+
 **`enums`** *Boolean*\
 Indicates if the data should be returned using the enum values instead of assigned integers.
 
