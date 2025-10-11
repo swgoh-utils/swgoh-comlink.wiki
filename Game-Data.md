@@ -131,7 +131,7 @@ This request will return data for the following objects:</summary>
 This parameter can be used in place of requestSegment to indicate the exact collection(s) to include in the response. It is a binary mask corresponding to each collection in the response, and whether it should be populated or not. Like requestSegment all collection names will be returned, but only the indicated ones will have data in them. Below is a list of all available collections and the value associated to them. The sum of all requested collections is used as the value to include in the payload.
 
 <details>
-<summary>Available collections (<a href="#itemsList">Click here for copyable object</a>):</summary>
+<summary>Available collections (<a href="#ItemsList">Click here for copyable object</a>):</summary>
 <ul>
 <li>Everything | -1</li>
 <li><a href="#category">category</a> | 1</li>
