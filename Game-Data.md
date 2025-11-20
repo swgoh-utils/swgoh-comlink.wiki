@@ -242,7 +242,10 @@ This parameter can be used in place of requestSegment to indicate the exact coll
 </ul>
 </li>
 <li><a href="#displayableEnemy">displayableEnemy</a> | 140737488355328</li>
-<li><a href="#episodeDefinitions">episodeDefinitions</a> | 281474976710656</li>
+<li><a href="#episodeDefinition">episodeDefinition</a> | 281474976710656</li>
+<li><a href="#lightspeedToken">lightspeedToken</a> | 1125899906842624</li>,
+<li><a href="#eraDefinition">eraDefinition | 2251799813685248</li>
+
 </ul>
 </details>
 
@@ -525,6 +528,13 @@ Used for getting environment assets.
 >**Reference ID:** _environmentCollectionId_\
 >**Referenced in:** `campaign` => _campaignNodeEncounter_
 
+### episodeDefinition
+Contains breakdown of the current Era into the three Episodes.\
+Used for getting specific Episode units are unlocked during along with rewards and quest information.\
+>**Identifier:** _id_\
+>**Reference ID:** _array element number 0-2_\
+>**Referenced in:** `eraDefinition` => _episode_
+
 ### equipment
 Contains all of the gear in the game.\
 Used for defining details, stats, and locations of gear.
@@ -542,6 +552,13 @@ Used for defining details, stats, and locations of gear.
 >&nbsp;&nbsp;`scavengerConversionSet` => _consumable_\
 >**Reference ID:** _equipmentId_\
 >**Referenced in:** [/player endpoint](Player-Data)
+
+### eraDefinition
+Contains majority of data about the Era including the Coliseum.\
+Used for getting the current Era data including detailed information about the Coliseum.\
+>**Identifier:** _id_\
+>**Reference ID:** none\
+>**Referenced in:** none
 
 ### eventSampling
 Contains a small list of data.\
@@ -587,6 +604,13 @@ Used for getting information found on help screen.
 >**Identifier:** none\
 >**Reference ID:** none\
 >**Referenced in:** none
+
+### lightspeedToken
+Contains Lightspeed Token data.\
+Used for getting Lightspeed Token data.\
+>**Identifier:** _id_\
+>**Reference ID:** _id_\
+>**Referenced in:** `challenge` => _reward_
 
 ### linkedStoreItem
 Contains a list of store items linked to journey guide events.\
@@ -1053,6 +1077,8 @@ Used for getting experience tables for leveling up mods and units. Also contains
     "datacronAffixTemplateSet": "70368744177664",
     "datacronHelpEntry": "70368744177664",
     "displayableEnemy": "140737488355328",
-    "episodeDefinitions": "281474976710656"
+    "episodeDefinitions": "281474976710656",
+    "lightspeedToken": "1125899906842624",
+    "eraDefinition": "2251799813685248"
 }
 ```
