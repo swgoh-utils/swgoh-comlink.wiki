@@ -244,7 +244,7 @@ This parameter can be used in place of requestSegment to indicate the exact coll
 <li><a href="#displayableEnemy">displayableEnemy</a> | 140737488355328</li>
 <li><a href="#episodeDefinition">episodeDefinition</a> | 281474976710656</li>
 <li><a href="#lightspeedToken">lightspeedToken</a> | 1125899906842624</li>
-<li><a href="#eraDefinition">eraDefinition | 2251799813685248</li>
+<li><a href="#eraDefinition">eraDefinition</a> | 2251799813685248</li>
 
 </ul>
 </details>
