@@ -609,6 +609,9 @@ Indicates if the data should be returned using the enum values instead of assign
 
 ## TESTING
 ### Postman
+
+Instructions to download and install postman and import predefined collections for comlink can be found in the [github repository](https://github.com/swgoh-utils/swgoh-comlink/blob/main/postman/README.md)
+
 To test using [Postman](https://www.postman.com/) you will need to first have Comlink running.
 
 Within Postman choose to create a new request. In the address bar put `http://localhost:3000/` followed by the endpoint you want to test. The above [endpoint](Getting-Started#endpoints) documentation will indicate if you should choose POST or GET for the request. You will also find examples of the request body that you can copy and paste directly to Postman.
@@ -620,9 +623,7 @@ If the request is too large for your system to process within Postman, instead o
 If you enable HMAC signing, you can use postman's pre-request scripts to
 implement HMAC signing and add the script below to it. Please refer to the [postman documentation for how to
 run the pre-request script for each request in the collection](https://learning.postman.com/docs/writing-scripts/pre-request-scripts/#re-using-pre-request-scripts) so that you
-do not need to modify every request.
-
-Alternatively you can just import the following two files into Postman where it everything has already been implemented for you: [Collection Import](https://github.com/swgoh-utils/swgoh-comlink/blob/main/postman/swgoh-comlink.postman_collection.json), [Environment Import](https://github.com/swgoh-utils/swgoh-comlink/blob/main/postman/swgoh-comlink.postman_environment.json)
+do not need to modify every request. This is already configured in the sample postman collection in the github repository.
 
 Use the following steps to modify it to your setup:
 
@@ -633,6 +634,7 @@ Use the following steps to modify it to your setup:
 5. Go to the swgoh-comlink Collection and select /metadata and run it. This should automatically assign localization and game version variables in the environment.
 6. You are ready to test it out.
 
+Example hmac signing algorithm used with the postman pre-request script on the sample collection:
 ```js
 // Pre-request Script for HMAC signing
 function getPath(url) {
@@ -649,7 +651,7 @@ function signPostRequest() {
 
     // resolve the variables in the raw request body
     const Property = require('postman-collection').Property;
-    const resolvedBody = Property.replaceSubstitutions(pm.request.body.raw || "{}", pm.variables.toObject())
+    const resolvedBody = pm.request.body.raw ? JSON.stringify(JSON.parse(Property.replaceSubstitutions(pm.request.body.raw, pm.variables.toObject()))) : "";
 
     const hmac = CryptoJS.algo.HMAC.create(CryptoJS.algo.SHA256, secretKey)
     hmac.update(reqTime); // request time
