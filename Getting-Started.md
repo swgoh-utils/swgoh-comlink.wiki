@@ -50,6 +50,9 @@ The amount of time you would like a request to be valid for, in seconds (in the 
 The amount of time you would like a request to be valid for, in seconds (in the past).  Used with HMAC signing process to adjust timestamps if receiving errors. Defaults to `-30` seconds.
 - **`LOG_LEVEL`** | Optional\
 The level of logging to surface. Valid values are: `error`, `warn`, `info`, and `debug`. Default is `info`.
+- **`ENABLE_SENTRY`** | Optional\
+This enables sending error message to the development team for analyzing. Valid values are: `true` or `false`. To set from the CLI, `-e true` or `--enable_sentry true`
+
 
 ### Deploying with Docker
 
